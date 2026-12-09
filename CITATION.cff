@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these resources in teaching, research or presentations, please cite them using the metadata below."
+
+title: "ARIVU Learning Resources"
+abstract: >-
+  Open learning resources in engineering mathematics: animated articles,
+  quick-reference cheatsheets, ISTTPAPGSR lesson plans, quizzes, handbooks
+  and interactive educational materials. Part of the GNANA-MATH initiative.
+
+authors:
+  - family-names: "Gnanaraj"
+    given-names: "Vaitheeswaran"
+    affiliation: "Thiagarajar College of Engineering, Madurai, India"
+
+repository-code: "https://github.com/GNANA-MATH/arivu-learning-resources"
+url: "https://gnana-math.github.io/gnana-math-learning-centre/"
+
+license: CC-BY-4.0
+
+keywords:
+  - engineering mathematics
+  - mathematics education
+  - open educational resources
+  - lesson plans
+  - ISTTPAPGSR
+  - GNANA-MATH
