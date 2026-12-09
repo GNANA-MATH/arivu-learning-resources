@@ -56,7 +56,7 @@ The framework can be adapted to topics such as calculus, differential equations,
 
 | Folder | Contents |
 |---|---|
-| [`articles/`](articles/) | Animated and illustrated articles that connect mathematical ideas with engineering and everyday contexts. |
+| [`articles/`](articles/) | Animated and illustrated articles that connect mathematical ideas with engineering and everyday contexts. The first article is [The Mathematics Behind Elevators](articles/mathematics-behind-elevators.html). |
 | [`cheatsheets/`](cheatsheets/) | Concise quick-reference sheets containing definitions, formulas, results, and worked reminders. |
 | [`lesson-plans/`](lesson-plans/) | Structured Engineering Mathematics lesson plans based on the ISTTPAPGSR framework. |
 | [`quizzes/`](quizzes/) | Quiz handbooks, classroom activities, and question sets for mathematical learning. |
