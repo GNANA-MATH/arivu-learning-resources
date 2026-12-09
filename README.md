@@ -113,7 +113,7 @@ Suggestions for improving accessibility, clarity, visual explanations, and learn
 
 Please retain appropriate author and source attribution when using or adapting these resources.
 
-Unless a resource states otherwise, educational materials in this repository are intended to be shared under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** licence. Any software, source code, images, or third-party materials may carry separate licence terms; check the relevant resource and its accompanying notices before reuse.
+Unless a resource states otherwise, original educational materials in this repository are licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** licence. See the [LICENSE](LICENSE) file for the legal terms. Software, source code, images, and third-party materials may carry separate licence terms; check the relevant resource and its accompanying notices before reuse.
 
 ## Suggested Citation
 
