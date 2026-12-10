@@ -1,0 +1,508 @@
+<!-- GNANA-MATH | FINAL GNANA-MATH STANDARD HERO RELEASE | 05 Dec 2026
+     Engineering Mathematics / Heat Transfer Article
+     Paste into a WordPress "Custom HTML" block.
+     Diagrams are inline SVG; motion uses CSS/SVG animation plus one small self-contained script for the interactive simulator. No external image files are required.
+-->
+<article class="gm-airfryer-article">
+  <style>
+    .gm-airfryer-article{--gm-brand-indigo:#102a43;--gm-brand-blue:#263b80;--gm-brand-gold:#e9c274;--gm-brand-paper:#f7f8fa;--navy:#153451;--blue:#1976a8;--orange:#e87524;--gold:#f4bd55;--ink:#243746;--muted:#5b6b78;--paper:#f4f8fb;--line:#d8e3eb;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.68;max-width:980px;margin:0 auto}
+    .gm-airfryer-article *{box-sizing:border-box}
+    .gm-airfryer-article h1,.gm-airfryer-article h2,.gm-airfryer-article h3{color:var(--navy);line-height:1.25}
+    .gm-airfryer-article h1{font-size:clamp(2rem,4vw,2.8rem);margin:.35em 0}
+    .gm-airfryer-article h2{font-size:1.65rem;margin:1.7em 0 .55em;border-bottom:2px solid #e8eef3;padding-bottom:.35em}
+    .gm-airfryer-article h3{font-size:1.15rem;margin:1em 0 .35em}
+    .gm-airfryer-article p{margin:.65em 0}
+    .gm-airfryer-article .eyebrow{color:var(--blue);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.82rem}
+    .gm-airfryer-article .lead{font-size:1.12rem;color:#385064}
+    /* GNANA-MATH standard article hero: same palette and visual language as the main website. */
+    .gm-airfryer-article .gm-site-hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;background:#102a43;color:#fff;padding:clamp(34px,5.4vw,66px) clamp(22px,7.5vw,82px) 48px;margin:0 0 26px;border:0;border-radius:0;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:24px}
+    .gm-airfryer-article .gm-site-hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(174,196,218,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(174,196,218,.07) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 62%)}
+    .gm-airfryer-article .gm-site-hero-copy,.gm-airfryer-article .gm-site-hero-art,.gm-airfryer-article .gm-site-hero-bottom{position:relative;z-index:1}
+    .gm-airfryer-article .gm-site-hero .eyebrow{font:500 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#c5d4e2;margin:0 0 17px}
+    .gm-airfryer-article .gm-site-hero .eyebrow span{color:#e9c274}
+    .gm-airfryer-article .gm-site-hero h1{font:400 clamp(34px,4.3vw,55px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.045em;color:#fff;margin:0;max-width:650px}
+    .gm-airfryer-article .gm-site-hero h1 em{font-weight:400;color:#e9c274}
+    .gm-airfryer-article .gm-site-hero .lead{font:14px/1.8 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#d1dce7;max-width:520px;margin:19px 0 20px}
+    .gm-airfryer-article .gm-site-hero .tag{display:inline-block;border:1px solid rgba(233,194,116,.42);background:transparent;color:#e9c274;padding:5px 9px;font:9px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;margin:3px 5px 0 0}
+    .gm-airfryer-article .gm-site-hero-art{width:100%;max-width:440px;justify-self:end}
+    .gm-airfryer-article .gm-site-hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+    .gm-airfryer-article .gm-site-hero-art .gm-curve{stroke-dasharray:1;stroke-dashoffset:1;animation:gm-hero-curve-draw 3.4s cubic-bezier(.32,.04,.18,1) forwards}
+    @keyframes gm-hero-curve-draw{to{stroke-dashoffset:0}}
+    .gm-airfryer-article .gm-site-hero-art .gm-motion-points{display:inline}
+    .gm-airfryer-article .gm-site-hero-art .gm-static-points{display:none}
+    .gm-airfryer-article .gm-site-hero-note{font:9px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b9c7d5;letter-spacing:.02em;text-align:right;margin-top:-2px}
+    .gm-airfryer-article .gm-site-hero-bottom{position:absolute;left:clamp(22px,7.5vw,82px);right:clamp(22px,7.5vw,82px);bottom:16px;display:flex;justify-content:space-between;gap:12px;color:#9db0c2;font:8px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+    .gm-airfryer-article .gm-airfryer-opening-figure{margin:0 0 30px;background:var(--gm-brand-paper);border:1px solid #dce3e9;padding:14px}
+    .gm-airfryer-article .gm-airfryer-opening-figure svg{display:block;width:100%;max-width:540px;height:auto;margin:0 auto}
+    @media(max-width:700px){.gm-airfryer-article .gm-site-hero{grid-template-columns:1fr;min-height:0;padding:38px 22px 52px;gap:8px}.gm-airfryer-article .gm-site-hero h1{font-size:clamp(34px,9vw,45px)}.gm-airfryer-article .gm-site-hero .lead{font-size:13px;margin:15px 0}.gm-airfryer-article .gm-site-hero-art{width:76%;max-width:330px;justify-self:center;margin-top:10px}.gm-airfryer-article .gm-site-hero-bottom{left:22px;right:22px;bottom:12px;font-size:7px}.gm-airfryer-article .gm-site-hero-note{text-align:center}}
+    @media(prefers-reduced-motion:reduce){.gm-airfryer-article .gm-site-hero-art .gm-curve{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.gm-airfryer-article .gm-site-hero-art .gm-motion-points{display:none}.gm-airfryer-article .gm-site-hero-art .gm-static-points{display:inline}}
+    .gm-airfryer-article .tag{display:inline-block;background:#e4f1f8;color:#15577d;padding:5px 11px;border-radius:20px;font-size:.82rem;font-weight:700;margin:4px 5px 0 0}
+    .gm-airfryer-article .figure{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:12px;margin:18px 0}
+    .gm-airfryer-article figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:7px}
+    .gm-airfryer-article .callout{border-left:5px solid var(--orange);background:#fff6ed;padding:15px 18px;border-radius:8px;margin:18px 0}
+    .gm-airfryer-article .bluebox{border-left:5px solid var(--blue);background:#eff7fb;padding:15px 18px;border-radius:8px;margin:18px 0}
+    .gm-airfryer-article .equation{background:#f3f6fa;border:1px solid var(--line);padding:15px;border-radius:10px;text-align:center;font-family:Georgia,serif;font-size:1.13rem;overflow-x:auto;margin:14px 0}
+    .gm-airfryer-article table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.96rem}
+    .gm-airfryer-article th,.gm-airfryer-article td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+    .gm-airfryer-article th{background:#eaf2f7;color:var(--navy)}
+    .gm-airfryer-article .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .gm-airfryer-article .mini{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}
+    .gm-airfryer-article .caption{font-size:.9rem;color:var(--muted)}
+    .gm-airfryer-article .step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+    .gm-airfryer-article .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;font-weight:700}
+    .gm-airfryer-article .quiz{background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+    .gm-airfryer-article .quiz button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;margin:8px 6px 0 0}
+    .gm-airfryer-article .quiz button:focus{outline:3px solid #f4bd55;outline-offset:2px}
+    .gm-airfryer-article .answer{display:none;background:#eaf6ee;border-radius:8px;padding:10px 12px;margin-top:10px}
+    .gm-airfryer-article .answer.show{display:block}
+    .gm-airfryer-article .flow{stroke-dasharray:9 8;animation:gm-flow 2.2s linear infinite}
+    .gm-airfryer-article .pulse{animation:gm-pulse 2.4s ease-in-out infinite}
+    .gm-airfryer-article .food-heat{animation:gm-foodheat 4s ease-in-out infinite alternate;transform-origin:center}
+    .gm-airfryer-article .fan{transform-origin:300px 74px;animation:gm-spin 3s linear infinite}
+    @keyframes gm-flow{to{stroke-dashoffset:-34}}
+    .gm-airfryer-article .shimmer{animation:gm-shimmer 1.6s ease-in-out infinite}
+    .gm-airfryer-article .steam{animation:gm-steam 3.2s ease-out infinite;transform-box:fill-box}
+    .gm-airfryer-article .draw{stroke-dasharray:1500;animation:gm-draw 7s ease-in-out infinite}
+    .gm-airfryer-article .blink{animation:gm-blink 7s steps(1) infinite}
+    @keyframes gm-shimmer{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.8;transform:translateY(-4px)}}
+    @keyframes gm-steam{0%{opacity:0;transform:translateY(8px) scale(.6)}30%{opacity:.7}100%{opacity:0;transform:translateY(-34px) scale(1.4)}}
+    @keyframes gm-draw{0%{stroke-dashoffset:1500}75%,100%{stroke-dashoffset:0}}
+    @keyframes gm-blink{0%,100%{opacity:.25}50%{opacity:1}}
+    .gm-airfryer-article .sim{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+    .gm-airfryer-article .sim canvas{width:100%;height:auto;display:block;border-radius:8px;background:#f7fafc}
+    .gm-airfryer-article .ctrl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:12px 0}
+    .gm-airfryer-article .ctrl label{font-size:.9rem;color:var(--navy);font-weight:700;display:block}
+    .gm-airfryer-article .ctrl input[type=range]{width:100%;accent-color:#e87524}
+    .gm-airfryer-article .sim button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:0 6px 6px 0}.gm-airfryer-article .sim .gm-profile[aria-pressed=true]{background:#e87524;color:#fff;outline:2px solid #f4bd55;outline-offset:1px}
+    .gm-airfryer-article .readout{font-family:Georgia,serif;background:#f3f6fa;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.95rem}
+    @media(max-width:700px){.gm-airfryer-article .ctrl{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.gm-airfryer-article .shimmer,.gm-airfryer-article .steam,.gm-airfryer-article .blink{animation:none!important}.gm-airfryer-article .draw{animation:none!important;stroke-dashoffset:0}}
+    @keyframes gm-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+    @keyframes gm-foodheat{from{opacity:.28}to{opacity:.95}}
+    @keyframes gm-spin{to{transform:rotate(360deg)}}
+    @media(max-width:700px){.gm-airfryer-article .two-col{grid-template-columns:1fr}.gm-airfryer-article table{font-size:.88rem}.gm-airfryer-article th,.gm-airfryer-article td{padding:8px}}
+    @media(prefers-reduced-motion:reduce){.gm-airfryer-article .flow,.gm-airfryer-article .pulse,.gm-airfryer-article .food-heat,.gm-airfryer-article .fan{animation:none!important}.gm-airfryer-article svg animate,.gm-airfryer-article svg animateMotion{display:none!important}}
+  </style>
+
+  <header class="gm-site-hero" aria-labelledby="gm-article-title">
+    <div class="gm-site-hero-grid" aria-hidden="true"></div>
+    <div class="gm-site-hero-copy">
+      <p class="eyebrow">MATHEMATICS <span>•</span> ENGINEERING <span>•</span> RESEARCH <span>•</span> AI</p>
+      <h1 id="gm-article-title">Does Food in an Air Fryer<br><em>Reach the Set Temperature?</em></h1>
+      <p class="lead">Set 180°C and cook for 15 minutes. Does the food itself become 180°C? Explore the answer through transient heat transfer, mathematical modelling and numerical simulation.</p>
+      <span class="tag">ENGINEERING MATHEMATICS</span>
+      <span class="tag">TRANSIENT HEAT TRANSFER</span>
+      <span class="tag">CONVECTIVE BOUNDARY CONDITIONS</span>
+    </div>
+    <div class="gm-site-hero-art">
+      <svg viewBox="0 0 520 450" role="img" aria-labelledby="gm-hero-visual-title gm-hero-visual-desc">
+        <title id="gm-hero-visual-title">GNANA-MATH mathematical curve and coordinate geometry</title>
+        <desc id="gm-hero-visual-desc">A warm gold mathematical curve with two moving points across coordinate axes, a subtle grid and circular geometry, matching the GNANA-MATH website identity.</desc>
+        <defs>
+          <pattern id="gm-article-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#90a8c3" stroke-opacity=".18" stroke-width="1"/></pattern>
+          <linearGradient id="gm-article-wash" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8eb2d2" stop-opacity=".16"/><stop offset="1" stop-color="#bf9958" stop-opacity=".06"/></linearGradient>
+        </defs>
+        <rect width="520" height="450" fill="url(#gm-article-grid)"/>
+        <circle cx="276" cy="226" r="153" fill="url(#gm-article-wash)" stroke="#8eb2d2" stroke-opacity=".45"/>
+        <circle cx="276" cy="226" r="113" fill="none" stroke="#d3a958" stroke-opacity=".7" stroke-dasharray="3 8"/>
+        <path d="M94 355H463M130 386V72" fill="none" stroke="#d9e4ef" stroke-opacity=".55" stroke-width="1.5"/>
+        <path id="gm-article-curve-path" class="gm-curve" pathLength="1" d="M82 320C140 327 155 98 224 133S302 354 374 283 409 174 466 142" fill="none" stroke="#e9c274" stroke-width="3"/>
+        <g fill="#f2f5f8" font-family="Georgia,serif"><text x="270" y="225" font-size="42">∇</text><text x="177" y="116" font-size="28">∫</text><text x="374" y="342" font-size="28">λ</text><text x="415" y="103" font-size="24">π</text></g>
+        <g class="gm-motion-points" aria-hidden="true">
+          <circle r="5" fill="#e9c274"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#gm-article-curve-path"/></animateMotion></circle>
+          <circle r="5" fill="#e9c274"><animateMotion begin="4.5s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#gm-article-curve-path"/></animateMotion></circle>
+        </g>
+        <g class="gm-static-points" aria-hidden="true"><circle cx="224" cy="133" r="5" fill="#e9c274"/><circle cx="374" cy="283" r="5" fill="#e9c274"/></g>
+      </svg>
+      <div class="gm-site-hero-note"><span style="color:#e9c274">●</span> MATHEMATICS · MODELLING · DISCOVERY</div>
+    </div>
+    <div class="gm-site-hero-bottom"><span>GNANA-MATH LEARNING CENTRE</span><span>ENGINEERING MATHEMATICS / HEAT TRANSFER</span></div>
+  </header>
+
+  <figure class="figure gm-airfryer-opening-figure">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Illustration of an air fryer with circulating hot air around food" style="width:100%;height:auto">
+      <defs><linearGradient id="gm-body" x1="0" x2="1"><stop offset="0" stop-color="#dce6ed"/><stop offset="1" stop-color="#aebfcb"/></linearGradient></defs>
+      <rect x="100" y="20" width="260" height="250" rx="28" fill="url(#gm-body)" stroke="#526d80" stroke-width="4"/>
+      <rect x="125" y="82" width="210" height="142" rx="16" fill="#243746"/><rect x="140" y="97" width="180" height="112" rx="12" fill="#f7fafc"/>
+      <g class="fan" stroke="#607d8b" stroke-width="7" stroke-linecap="round"><path d="M300 74Q275 49 300 38Q323 48 300 74Z" fill="#8fa4b2"/><path d="M300 74Q275 49 300 38" fill="none"/><path d="M300 74Q325 49 300 38" fill="none"/></g>
+      <path d="M170 174Q190 130 215 174Q240 135 265 174Q286 145 300 174V190H170Z" fill="#b97945" stroke="#7d4d2b" stroke-width="3"/>
+      <path class="flow" d="M160 150C180 115 205 115 220 145S260 178 286 135" fill="none" stroke="#e87524" stroke-width="5" stroke-linecap="round"/>
+      <path class="flow" d="M160 125C185 95 220 100 240 125S280 145 300 110" fill="none" stroke="#e87524" stroke-width="4" stroke-linecap="round"/>
+      <rect x="185" y="35" width="90" height="20" rx="8" fill="#153451"/><text x="230" y="49" text-anchor="middle" font-size="12" fill="white">180°C SET</text>
+      <g fill="#e87524"><circle r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M160 150C180 115 205 115 220 145S260 178 286 135"/></circle><circle r="4"><animateMotion dur="2.6s" begin="-1s" repeatCount="indefinite" path="M160 125C185 95 220 100 240 125S280 145 300 110"/></circle></g>
+      <g fill="#cfd9e0"><circle class="steam" cx="205" cy="172" r="7"/><circle class="steam" cx="235" cy="170" r="6" style="animation-delay:1s"/><circle class="steam" cx="262" cy="172" r="7" style="animation-delay:2s"/></g>
+      <circle cx="230" cy="245" r="7" fill="#1976a8"/><rect x="208" y="256" width="44" height="6" rx="3" fill="#526d80"/>
+      <text x="230" y="291" text-anchor="middle" font-size="13" fill="#385064">Hot air circulates around food</text>
+    </svg>
+    <figcaption><strong>Physical system under study.</strong> The air fryer regulates its heating environment; the food's surface and internal temperatures evolve through transient heat transfer.</figcaption>
+  </figure>
+
+  <h2>1. The key distinction: set temperature is not food temperature</h2>
+  <p>When the user selects <strong>180°C</strong>, the appliance uses a temperature sensor and controller to regulate the heating chamber. Depending on the model, the sensor measures air or a nearby internal component; the measured temperature cycles around the set point as the heater switches on and off.</p>
+  <p>The food is a separate body. It receives heat from the moving hot air, the hot basket or tray, and thermal radiation from hot surfaces. Its surface and centre warm at different rates.</p>
+  <div class="callout"><strong>Central idea:</strong> 180°C is the appliance's set point. It is not a prescribed 180°C temperature at the food surface, and it certainly does not mean the food centre reaches 180°C.</div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 300" role="img" aria-label="Chamber temperature cycling around the 180 degree set point while the heater switches on and off" style="width:100%;height:auto">
+      <line x1="70" y1="25" x2="70" y2="235" stroke="#40596b" stroke-width="2"/><line x1="70" y1="235" x2="720" y2="235" stroke="#40596b" stroke-width="2"/>
+      <rect x="70" y="68" width="650" height="64" fill="#fff1e3"/>
+      <line x1="70" y1="100" x2="720" y2="100" stroke="#e87524" stroke-dasharray="7 6" stroke-width="2"/>
+      <text x="715" y="92" text-anchor="end" font-size="13" fill="#a34c12">Set point 180°C</text>
+      <text x="36" y="38" font-size="13" fill="#40596b">Temp.</text>
+      <path class="draw" d="M70 232 L180 68 L230 132 L280 68 L330 132 L380 68 L430 132 L480 68 L530 132 L580 68 L630 132 L680 68" fill="none" stroke="#e87524" stroke-width="4" stroke-linejoin="round"/>
+      <g class="blink"><rect x="70" y="252" width="110" height="14" rx="5" fill="#d9480f"/><rect x="230" y="252" width="50" height="14" rx="5" fill="#d9480f" opacity=".0"/></g>
+      <rect x="180" y="252" width="50" height="14" rx="5" fill="#c5d0d8"/><rect x="230" y="252" width="50" height="14" rx="5" fill="#d9480f" class="blink"/><rect x="280" y="252" width="50" height="14" rx="5" fill="#c5d0d8"/><rect x="330" y="252" width="50" height="14" rx="5" fill="#d9480f" class="blink"/><rect x="380" y="252" width="50" height="14" rx="5" fill="#c5d0d8"/><rect x="430" y="252" width="50" height="14" rx="5" fill="#d9480f" class="blink"/><rect x="480" y="252" width="50" height="14" rx="5" fill="#c5d0d8"/>
+      <text x="70" y="288" font-size="12" fill="#40596b">Heater ON (red) / OFF (grey) — the controller keeps the sensor reading within a band, not at an exact value</text>
+      <text x="600" y="58" font-size="12" fill="#a34c12">sensor temperature</text>
+    </svg>
+    <figcaption>Schematic thermostat behaviour: the sensed chamber temperature oscillates about the set point as the heater switches on and off.</figcaption>
+  </figure>
+
+  <h2>2. What happens inside the air fryer?</h2>
+  <figure class="figure">
+    <svg viewBox="0 0 760 350" role="img" aria-label="Cross-section showing heater, fan, hot air flow, food surface and cooler food centre" style="width:100%;height:auto">
+      <rect x="70" y="25" width="620" height="285" rx="24" fill="#e9f0f5" stroke="#8aa0af" stroke-width="4"/>
+      <rect x="100" y="62" width="560" height="210" rx="18" fill="#fff" stroke="#c4d3dd" stroke-width="2"/>
+      <rect x="250" y="42" width="260" height="15" rx="7" fill="#e87524" class="pulse"/>
+      <text x="380" y="34" text-anchor="middle" font-size="15" fill="#8b4513">Heating element</text>
+      <g class="fan" stroke="#1976a8" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M380 90 Q340 58 380 65 Q420 58 380 90Z"/>
+        <path d="M380 90 Q350 115 380 125 Q410 115 380 90Z"/>
+      </g>
+      <text x="430" y="101" font-size="14" fill="#15577d">Fan</text>
+      <path class="flow" d="M160 125 C230 100 260 120 300 145 S420 175 470 140 S570 100 620 130" stroke="#e87524" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path class="flow" d="M620 205 C560 245 500 225 460 205 S330 180 290 220 S200 250 145 210" stroke="#e87524" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M245 225 Q270 172 320 190 Q360 155 405 190 Q450 170 490 225 L490 250 L245 250Z" fill="#bd8050" stroke="#80512f" stroke-width="3"/>
+      <path class="food-heat" d="M260 221 Q275 183 320 197 Q360 168 400 197 Q450 181 475 221 L475 240 L260 240Z" fill="#f4bd55"/>
+      <ellipse cx="365" cy="220" rx="35" ry="13" fill="#d88b3c" opacity=".8"/>
+      <path d="M365 240 L365 275" stroke="#153451" stroke-width="2"/>
+      <g stroke="#f5a34b" stroke-width="3" fill="none" stroke-linecap="round" class="shimmer"><path d="M280 66 q8 -6 0 -12"/><path d="M330 66 q8 -6 0 -12"/><path d="M380 66 q8 -6 0 -12" /><path d="M430 66 q8 -6 0 -12"/><path d="M480 66 q8 -6 0 -12"/></g>
+      <g fill="#e87524"><circle r="6"><animateMotion dur="4s" repeatCount="indefinite" path="M160 125 C230 100 260 120 300 145 S420 175 470 140 S570 100 620 130"/></circle>
+      <circle r="6"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite" path="M160 125 C230 100 260 120 300 145 S420 175 470 140 S570 100 620 130"/></circle>
+      <circle r="6"><animateMotion dur="4.5s" repeatCount="indefinite" path="M620 205 C560 245 500 225 460 205 S330 180 290 220 S200 250 145 210"/></circle>
+      <circle r="6"><animateMotion dur="4.5s" begin="-2.2s" repeatCount="indefinite" path="M620 205 C560 245 500 225 460 205 S330 180 290 220 S200 250 145 210"/></circle></g>
+      <circle cx="365" cy="225" r="16" fill="none" stroke="#3b8b62" stroke-width="3" opacity=".8"><animate attributeName="r" values="6;34;6" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="4s" repeatCount="indefinite"/></circle>
+      <text x="365" y="295" text-anchor="middle" font-size="14" fill="#153451">Food centre: warms more slowly</text>
+      <path d="M490 205 L570 185" stroke="#80512f" stroke-width="2"/>
+      <text x="575" y="181" font-size="14" fill="#80512f">Food surface</text>
+      <text x="120" y="290" font-size="13" fill="#15577d">Circulating hot air</text>
+    </svg>
+    <figcaption>Animated conceptual cross-section. Orange arrows represent circulating hot air; the food's interior warms by conduction.</figcaption>
+  </figure>
+  <div class="step"><span class="num">1</span><div><strong>Heating and circulation:</strong> The element heats the air, while the fan moves it around the basket.</div></div>
+  <div class="step"><span class="num">2</span><div><strong>Surface heat transfer:</strong> Heat crosses the air–food interface mainly by convection, with additional radiation and contact heating.</div></div>
+  <div class="step"><span class="num">3</span><div><strong>Internal conduction:</strong> Heat travels from the food surface towards its centre. This takes time.</div></div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 250" role="img" aria-label="Three ways heat reaches food: convection from moving air, radiation from hot surfaces and conduction through basket contact" style="width:100%;height:auto">
+      <g>
+        <rect x="10" y="10" width="236" height="200" rx="12" fill="#fff" stroke="#d8e3eb"/>
+        <rect x="150" y="110" width="70" height="50" rx="10" fill="#bd8050" stroke="#80512f" stroke-width="3"/>
+        <path class="flow" d="M30 80 C70 50 100 110 140 120" fill="none" stroke="#e87524" stroke-width="4"/>
+        <path class="flow" d="M30 130 C70 100 100 160 145 140" fill="none" stroke="#e87524" stroke-width="4"/>
+        <path class="flow" d="M30 180 C70 150 110 190 150 155" fill="none" stroke="#e87524" stroke-width="4"/>
+        <circle r="5" fill="#e87524"><animateMotion dur="2.4s" repeatCount="indefinite" path="M30 130 C70 100 100 160 145 140"/></circle>
+        <text x="128" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#153451">Convection (dominant)</text>
+      </g>
+      <g>
+        <rect x="262" y="10" width="236" height="200" rx="12" fill="#fff" stroke="#d8e3eb"/>
+        <rect x="272" y="40" width="22" height="130" rx="6" fill="#d9480f" class="pulse"/>
+        <path class="flow" d="M300 70 l20 12 l20 -12 l20 12 l20 -12 l20 12" fill="none" stroke="#f08c3a" stroke-width="3"/>
+        <path class="flow" d="M300 105 l20 12 l20 -12 l20 12 l20 -12 l20 12" fill="none" stroke="#f08c3a" stroke-width="3"/>
+        <path class="flow" d="M300 140 l20 12 l20 -12 l20 12 l20 -12 l20 12" fill="none" stroke="#f08c3a" stroke-width="3"/>
+        <rect x="425" y="80" width="55" height="62" rx="10" fill="#bd8050" stroke="#80512f" stroke-width="3"/>
+        <text x="380" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#153451">Radiation (hot walls)</text>
+      </g>
+      <g>
+        <rect x="514" y="10" width="236" height="200" rx="12" fill="#fff" stroke="#d8e3eb"/>
+        <rect x="540" y="150" width="184" height="14" rx="4" fill="#8fa4b2"/>
+        <g stroke="#8fa4b2" stroke-width="3"><path d="M552 164 v22"/><path d="M590 164 v22"/><path d="M628 164 v22"/><path d="M666 164 v22"/><path d="M704 164 v22"/></g>
+        <rect x="575" y="92" width="115" height="58" rx="12" fill="#bd8050" stroke="#80512f" stroke-width="3"/>
+        <g fill="#e87524" class="shimmer"><circle cx="600" cy="147" r="5"/><circle cx="632" cy="147" r="5"/><circle cx="664" cy="147" r="5"/></g>
+        <path d="M632 140 V108" stroke="#d9480f" stroke-width="3" stroke-dasharray="5 5" class="flow"/>
+        <text x="632" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#153451">Conduction (contact)</text>
+      </g>
+    </svg>
+    <figcaption>Three routes of heat into the food. In a typical air fryer, forced convection from the fan-driven air is usually the largest contribution.</figcaption>
+  </figure>
+
+  <h2>3. Which temperature is the boundary temperature?</h2>
+  <p>This is the most important modelling point. In a typical air-fryer food model, the food surface temperature is <em>not known in advance</em>. It is an unknown that develops as the food heats.</p>
+  <p>For this article, distinguish the appliance controller set point (180°C), the local bulk-air temperature <i>T</i><sub>∞</sub>, and the food-surface temperature <i>T</i><sub>s</sub>. They are three different quantities. The set point is not directly imposed as a fixed food-surface temperature.</p>
+  <ul>
+    <li><strong>Ambient or bulk-air temperature,</strong> <i>T</i><sub>∞</sub>: the local hot-air temperature near the food. It is influenced by the 180°C control setting but fluctuates in operation.</li>
+    <li><strong>Food surface temperature,</strong> <i>T</i><sub>s</sub>: the temperature at the food boundary. It changes with time and is generally below the nearby hot-air temperature during heating.</li>
+    <li><strong>Food internal temperature,</strong> <i>T</i>(<i>x</i>,<i>t</i>): varies with both position and time.</li>
+  </ul>
+  <div class="bluebox"><strong>Important correction in terminology:</strong> You set the controller set point, not the food's boundary temperature. For a convective boundary model, the surrounding air temperature is specified or measured, while the food-surface temperature is solved as part of the heat-transfer problem.</div>
+
+  <h2>4. The mathematical model</h2>
+  <h3>4.1 Transient heat conduction inside the food</h3>
+  <p>To keep the analysis mathematically manageable, we idealise the food as a plane slab and assume that heat conduction takes place predominantly through its thickness. The temperature is therefore taken to vary with one spatial coordinate, <i>x</i>, and time, <i>t</i>. This is a <strong>one-dimensional (1-D) approximation for simplicity</strong>, not a claim that heat transfer in an actual air fryer is strictly one-dimensional.</p>
+  <div class="bluebox"><strong>Why is the 1-D assumption reasonable for this teaching model?</strong> It is a useful first approximation when the food piece is broad and relatively thin, the two large faces receive similar heating, and temperature variations along the length and width are small compared with the variation through the thickness. Edge effects and non-uniform airflow are neglected. For irregular, thick or unevenly exposed food, a two-dimensional or three-dimensional model may be more appropriate.</div>
+  <p>Under this simplifying assumption, with constant thermal properties and no internal heat generation, the transient heat-conduction equation becomes:</p>
+  <div class="equation"><i>∂T</i>/<i>∂t</i> = <i>α</i> <i>∂</i>²<i>T</i>/<i>∂x</i>²</div>
+  <p>Here, <i>T</i>(<i>x</i>,<i>t</i>) is the food temperature, <i>x</i> is the coordinate measured through the slab thickness, <i>t</i> is time and <i>α</i> = <i>k</i>/(<i>ρ c</i><sub>p</sub>) is thermal diffusivity. The equation describes transient conduction within the idealised food slab; convection at its surface is represented separately by the boundary condition below.</p>
+
+  <h3>4.2 Convective boundary condition at the food surface</h3>
+  <div class="equation">−<i>k</i> (<i>∂T</i>/<i>∂n</i>)<sub>s</sub> = <i>h</i> [<i>T</i><sub>s</sub>(<i>t</i>) − <i>T</i><sub>∞</sub>(<i>t</i>)]</div>
+  <p>In this expression, <i>k</i> is the food's thermal conductivity, <i>h</i> is the convective heat-transfer coefficient, <i>T</i><sub>s</sub> is the food-surface temperature and <i>T</i><sub>∞</sub> is the local surrounding-air temperature. The normal direction <i>n</i> is taken outward from the food; the sign convention shown equates inward conductive heat flux to convection from the hot air.</p>
+  <p>For a more complete model, radiation and contact with the basket can also be included. The air temperature is not perfectly uniform in space, and the controller's sensor reading is not necessarily identical to the air temperature everywhere around the food.</p>
+
+  <h2>5. Visualising transient heating</h2>
+  <p>The following schematic shows the typical trend—not measured data for a particular appliance or food. The air approaches its controlled operating range quickly, while the food surface and centre respond more slowly.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 760 360" role="img" aria-label="Schematic graph of air, food surface and food centre temperatures increasing with time" style="width:100%;height:auto">
+      <line x1="85" y1="35" x2="85" y2="290" stroke="#40596b" stroke-width="2"/>
+      <line x1="85" y1="290" x2="700" y2="290" stroke="#40596b" stroke-width="2"/>
+      <text x="30" y="45" font-size="13" fill="#40596b">Temp.</text>
+      <text x="390" y="335" font-size="14" fill="#40596b">Time after starting (schematic)</text>
+      <line x1="85" y1="85" x2="700" y2="85" stroke="#e87524" stroke-dasharray="7 6" stroke-width="2"/>
+      <text x="700" y="72" text-anchor="end" font-size="13" fill="#a34c12">Set point: 180°C</text>
+      <path d="M85 280 C125 180 150 105 205 87 C260 70 285 100 330 85 S405 98 450 84 S535 95 580 84 S650 96 700 85" fill="none" stroke="#e87524" stroke-width="4"/>
+      <path d="M85 280 C145 270 180 225 235 190 S345 135 430 120 S590 110 700 108" fill="none" stroke="#1976a8" stroke-width="4"/>
+      <path d="M85 280 C165 278 230 260 295 235 S410 185 500 165 S625 150 700 145" fill="none" stroke="#3b8b62" stroke-width="4"/>
+      <text x="610" y="105" font-size="13" fill="#b85b18">Chamber air</text>
+      <text x="610" y="132" font-size="13" fill="#1976a8">Food surface</text>
+      <text x="610" y="169" font-size="13" fill="#28734f">Food centre</text>
+      <text x="82" y="310" font-size="12" fill="#40596b">0</text><text x="680" y="310" font-size="12" fill="#40596b">15 min</text>
+    </svg>
+    <figcaption>Qualitative illustration only. Actual curves depend on appliance design, food type, size, loading, moisture and preheating.</figcaption>
+  </figure>
+  <p>Even if the chamber air is regulated around the set point, the food centre may still be warming at the end of 15 minutes. A cooking time is not a guarantee that every part of the food has reached a particular temperature.</p>
+
+  <h3>Interactive transient-conduction simulator</h3>
+  <p>To make the numerical demonstration tractable, the simulator uses the same one-dimensional slab approximation introduced in Section 4: temperature variation along the food's length and width is neglected, and conduction is modelled only through its thickness. The slab is heated identically on both large faces, so the computation uses one half of the slab, from the centre plane (symmetry) to the surface (convection). This idealisation is intended to explain the mathematics of transient heating; it does not reproduce every spatial detail of a real food item. For illustration, chamber air rises smoothly from 20°C towards 180°C with a 60-second time constant. This is an idealised warm-up boundary condition; it does <strong>not</strong> model the thermostat's ON/OFF cycling.</p>
+  <p>Representative constant properties are used: thermal conductivity <i>k</i> = 0.5 W/(m·K), density ρ = 1050 kg/m³ and specific heat <i>c</i><sub>p</sub> = 3500 J/(kg·K). Change the full slab thickness and the convective heat-transfer coefficient <i>h</i> to investigate the response.</p>
+  <div class="sim">
+    <canvas id="gm-sim" width="760" height="350" role="img" aria-label="Numerical simulation showing a food slab temperature profile and air, surface and centre temperature histories"></canvas>
+    <div class="ctrl">
+      <div><label for="gm-L">Full slab thickness: <span id="gm-Lv">2.0</span> cm</label><input id="gm-L" type="range" min="1" max="6" step="0.5" value="2"></div>
+      <div><label for="gm-h">Heat-transfer coefficient h: <span id="gm-hv">40</span> W/m²·K</label><input id="gm-h" type="range" min="10" max="100" step="5" value="40"></div>
+    </div>
+    <div style="margin:8px 0 12px">
+      <strong style="font-size:.9rem;color:#153451">Inspect temperature profile at:</strong><br>
+      <button type="button" class="gm-profile" data-time="0" aria-pressed="true">0 min</button>
+      <button type="button" class="gm-profile" data-time="300" aria-pressed="false">5 min</button>
+      <button type="button" class="gm-profile" data-time="600" aria-pressed="false">10 min</button>
+      <button type="button" class="gm-profile" data-time="900" aria-pressed="false">15 min</button>
+    </div>
+    <button type="button" id="gm-play">Pause</button><button type="button" id="gm-reset">Restart</button>
+    <div class="readout" id="gm-read" aria-live="polite">t = 0.0 min</div>
+  </div>
+  <p class="caption">The animation runs at approximately 60 simulated seconds per real second. The profile buttons show the computed temperature distribution at the selected elapsed time for the current parameter values. The model omits moisture migration/evaporation, phase change, shrinkage, browning, radiation and tray-contact conduction. It is a teaching model, not a cooking-time predictor or food-safety tool.</p>
+
+  <h3>Numerical method and stability</h3>
+  <p>The half-slab is divided into <i>N</i> = 20 equal spatial intervals. An explicit forward-time, central-space (FTCS) finite-difference scheme advances the temperature at each node. At the centre plane, symmetry gives ∂T/∂x = 0. At the food surface, convection supplies the boundary heat flux:</p>
+  <div class="equation">−k (∂T/∂n)<sub>s</sub> = h [T<sub>s</sub> − T<sub>∞</sub>(t)]</div>
+  <p>For the interior nodes, the diffusion number is <i>r</i> = α Δt/(Δx)². The code chooses Δt so that <i>r</i> ≤ 0.25 and the surface convection contribution is also bounded. This conservative choice keeps the explicit update coefficients non-negative for the stated parameter range. The time step is recalculated whenever thickness or <i>h</i> changes.</p>
+  <p><strong>Model limitations and scope:</strong> the one-dimensional assumption neglects temperature gradients along the slab's length and width and ignores edge effects. The slab is homogeneous, properties are constant, both large faces have identical exposure, and the surrounding-air temperature is treated as spatially uniform. Real food is often irregular and moist, with non-uniform airflow and simultaneous convection, radiation, evaporation and contact heating. A two-dimensional or three-dimensional conduction model, possibly coupled with a more detailed airflow and surface heat-transfer model, would be needed when these effects are important. Experimental measurements are needed to calibrate a model for a particular food and appliance.</p>
+  <script>
+  (function(){
+    'use strict';
+    var cv=document.getElementById('gm-sim');
+    if(!cv || !cv.getContext) return;
+    var c=cv.getContext('2d'), N=20, T0=20, Tset=180, tau=60, tmax=900, speed=60;
+    var k=0.5, rho=1050, cp=3500, alpha=k/(rho*cp);
+    var $=function(id){return document.getElementById(id);};
+    var Lin=$('gm-L'), hin=$('gm-h'), play=$('gm-play'), rst=$('gm-reset'), rd=$('gm-read');
+    var profileButtons=Array.prototype.slice.call(document.querySelectorAll('.gm-profile'));
+    var T=[], t=0, hist=[], snapshots={}, selectedProfileTime=0;
+    var running=true, last=null, visible=false, rafId=null;
+    var reducedMotion=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function air(timeSeconds){
+      return T0+(Tset-T0)*(1-Math.exp(-timeSeconds/tau));
+    }
+    function initialField(){
+      var field=[];
+      for(var i=0;i<=N;i++) field.push(T0);
+      return field;
+    }
+    // Advance a copied or live half-slab by one explicit FTCS time step.
+    function advance(field, timeSeconds, dt, dx, h){
+      var next=field.slice(), ambient=air(timeSeconds), r=alpha*dt/(dx*dx);
+      // Centre-line symmetry: zero temperature gradient at x = 0.
+      next[0]=field[0]+2*r*(field[1]-field[0]);
+      // Interior nodes: one-dimensional heat equation.
+      for(var i=1;i<N;i++){
+        next[i]=field[i]+r*(field[i+1]-2*field[i]+field[i-1]);
+      }
+      // Surface node: half control-volume with convective heat input.
+      var beta=2*dt*h/(rho*cp*dx);
+      next[N]=field[N]+2*r*(field[N-1]-field[N])+beta*(ambient-field[N]);
+      return next;
+    }
+    // Conservative explicit time step: r <= 0.25 and beta <= 0.5.
+    function stableStep(dx,h){
+      return Math.min(0.25*dx*dx/alpha, 0.25*rho*cp*dx/h, 1.0);
+    }
+    function makeSnapshot(targetSeconds,dx,h,dtBase){
+      var field=initialField(), timeSeconds=0;
+      while(timeSeconds < targetSeconds-1e-9){
+        var dt=Math.min(dtBase,targetSeconds-timeSeconds);
+        field=advance(field,timeSeconds,dt,dx,h);
+        timeSeconds+=dt;
+      }
+      return field;
+    }
+    function updateSnapshots(){
+      var fullThickness=parseFloat(Lin.value)/100, halfThickness=fullThickness/2;
+      var dx=halfThickness/N, h=parseFloat(hin.value), dtBase=stableStep(dx,h);
+      snapshots={};
+      [0,300,600,900].forEach(function(seconds){
+        snapshots[seconds]=makeSnapshot(seconds,dx,h,dtBase);
+      });
+    }
+    function reset(){
+      T=initialField(); t=0; hist=[[0,air(0),T[N],T[0]]]; last=null;
+      updateSnapshots();
+      selectedProfileTime=0;
+      profileButtons.forEach(function(button){
+        var active=Number(button.getAttribute('data-time'))===0;
+        button.setAttribute('aria-pressed',active?'true':'false');
+      });
+      draw();
+    }
+    function colour(value){
+      var f=Math.max(0,Math.min(1,(value-T0)/(Tset-T0))),r,g,b;
+      if(f<0.5){var u=f/0.5;r=40+u*215;g=110+u*100;b=190-u*130;}
+      else{var v=(f-0.5)/0.5;r=255-v*20;g=210-v*130;b=60-v*40;}
+      return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')';
+    }
+    function draw(){
+      c.clearRect(0,0,760,350);
+      // Left panel: mirrored full slab; profile is centre-to-surface.
+      var sx=30,sw=230,sy=40,sh=200,bw=sw/(2*N),profile=snapshots[selectedProfileTime]||T;
+      c.font='13px Arial';c.fillStyle='#153451';c.fillText('Slab temperature profile',sx,24);
+      for(var i=0;i<N;i++){
+        c.fillStyle=colour(profile[i]);
+        c.fillRect(sx+sw/2+i*bw,sy,bw+1,sh);
+        c.fillRect(sx+sw/2-(i+1)*bw,sy,bw+1,sh);
+      }
+      c.strokeStyle='#80512f';c.lineWidth=3;c.strokeRect(sx,sy,sw,sh);
+      c.setLineDash([5,4]);c.strokeStyle='#153451';c.lineWidth=1;c.beginPath();c.moveTo(sx+sw/2,sy-6);c.lineTo(sx+sw/2,sy+sh+6);c.stroke();c.setLineDash([]);
+      // Animated air-flow arrows are static when reduced motion is requested.
+      var phase=reducedMotion?0:(performance.now()/400)%1;
+      c.strokeStyle='#e87524';c.lineWidth=3;
+      for(var j=0;j<4;j++){
+        var y=sy+25+j*50,o=phase*18;
+        [[sx-8,-1],[sx+sw+8,1]].forEach(function(point){
+          c.beginPath();c.moveTo(point[0]+point[1]*(26-o),y);c.lineTo(point[0]+point[1]*(14-o),y);c.stroke();
+        });
+      }
+      c.fillStyle='#153451';c.fillText('centre',sx+sw/2-18,sy+sh+22);c.fillText('surface',sx-4,sy+sh+22);c.fillText('surface',sx+sw-40,sy+sh+22);
+      c.fillStyle='#40596b';c.font='12px Arial';
+      for(var q=0;q<100;q++){c.fillStyle=colour(T0+(Tset-T0)*q/99);c.fillRect(sx+q*2.3,284,3,10);}
+      c.fillStyle='#40596b';c.fillText('20°C',sx,308);c.fillText('180°C',sx+sw-32,308);
+      c.fillStyle='#153451';c.font='12px Arial';c.fillText('Profile shown at '+(selectedProfileTime/60)+' min',sx,330);
+
+      // Right panel: calculated air, surface and centre histories.
+      var gx=330,gy=40,gw=400,gh=230;
+      c.strokeStyle='#40596b';c.lineWidth=2;c.beginPath();c.moveTo(gx,gy);c.lineTo(gx,gy+gh);c.lineTo(gx+gw,gy+gh);c.stroke();
+      c.font='13px Arial';c.fillStyle='#153451';c.fillText('Temperature history',gx,24);
+      var Y=function(v){return gy+gh-(v-T0)/(200-T0)*gh;};
+      var X=function(seconds){return gx+seconds/tmax*gw;};
+      c.setLineDash([6,5]);c.strokeStyle='#e87524';c.lineWidth=1.5;c.beginPath();c.moveTo(gx,Y(Tset));c.lineTo(gx+gw,Y(Tset));c.stroke();c.setLineDash([]);
+      c.fillStyle='#40596b';c.font='12px Arial';c.fillText('0',gx-3,gy+gh+16);c.fillText('15 min',gx+gw-30,gy+gh+16);c.fillText('180°C',gx-38,Y(Tset)+4);
+      [['#e87524',1],['#1976a8',2],['#3b8b62',3]].forEach(function(series){
+        c.strokeStyle=series[0];c.lineWidth=3;c.beginPath();
+        hist.forEach(function(point,index){var px=X(point[0]),py=Y(point[series[1]]);if(index)c.lineTo(px,py);else c.moveTo(px,py);});
+        c.stroke();
+      });
+      c.fillStyle='#e87524';c.fillRect(gx+10,gy+gh+30,12,12);c.fillStyle='#153451';c.fillText('Air',gx+26,gy+gh+40);
+      c.fillStyle='#1976a8';c.fillRect(gx+80,gy+gh+30,12,12);c.fillStyle='#153451';c.fillText('Surface',gx+96,gy+gh+40);
+      c.fillStyle='#3b8b62';c.fillRect(gx+170,gy+gh+30,12,12);c.fillStyle='#153451';c.fillText('Centre',gx+186,gy+gh+40);
+      rd.textContent='Elapsed '+(t/60).toFixed(1)+' min | Air '+air(t).toFixed(1)+'°C | Surface '+T[N].toFixed(1)+'°C | Centre '+T[0].toFixed(1)+'°C';
+    }
+    function frame(now){
+      if(visible && running){
+        if(last===null) last=now;
+        var realSeconds=Math.min((now-last)/1000,0.1);last=now;
+        var halfThickness=(parseFloat(Lin.value)/100)/2,dx=halfThickness/N,h=parseFloat(hin.value);
+        var target=Math.min(tmax,t+realSeconds*speed),dtBase=stableStep(dx,h);
+        while(t<target-1e-9){
+          var dt=Math.min(dtBase,target-t);
+          T=advance(T,t,dt,dx,h);t+=dt;
+          if(hist.length===0 || t-hist[hist.length-1][0]>=5 || t>=tmax-1e-9){
+            hist.push([t,air(t),T[N],T[0]]);
+          }
+        }
+        if(t>=tmax-1e-9){t=tmax;running=false;play.textContent='Play';last=null;}
+      }else{last=null;}
+      draw();
+      rafId=window.requestAnimationFrame(frame);
+    }
+    Lin.addEventListener('input',function(){
+      $('gm-Lv').textContent=parseFloat(Lin.value).toFixed(1);reset();
+    });
+    hin.addEventListener('input',function(){
+      $('gm-hv').textContent=hin.value;reset();
+    });
+    rst.addEventListener('click',function(){reset();running=true;play.textContent='Pause';});
+    play.addEventListener('click',function(){
+      if(t>=tmax-1e-9) reset();
+      running=!running;play.textContent=running?'Pause':'Play';last=null;
+    });
+    profileButtons.forEach(function(button){
+      button.addEventListener('click',function(){
+        selectedProfileTime=Number(button.getAttribute('data-time'));
+        profileButtons.forEach(function(other){other.setAttribute('aria-pressed',other===button?'true':'false');});
+        draw();
+      });
+    });
+    if(reducedMotion){running=false;play.textContent='Play';}
+    if('IntersectionObserver' in window){
+      var observer=new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;});
+      observer.observe(cv);
+    }else{visible=true;}
+    reset();
+    rafId=window.requestAnimationFrame(frame);
+  })();
+  </script>
+
+  <h2>6. Steady state or transient state?</h2>
+  <table>
+    <thead><tr><th>Region or component</th><th>Likely behaviour during cooking</th><th>Engineering interpretation</th></tr></thead>
+    <tbody>
+      <tr><td>Chamber air</td><td>Cycles around the controller's operating range</td><td>Controlled, time-varying process</td></tr>
+      <tr><td>Metal tray/basket</td><td>Heats up, then may vary around a near-stable level</td><td>Transient initially; possibly quasi-steady later</td></tr>
+      <tr><td>Food surface</td><td>Usually rises with time</td><td>Transient boundary response</td></tr>
+      <tr><td>Food centre</td><td>Usually rises more slowly than the surface</td><td>Transient internal conduction</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Steady state</strong> means temperature at each location no longer changes with time. A nearly constant chamber-air reading does not prove that the food is at steady state. During ordinary cooking, the food is generally in a transient thermal state.</p>
+
+  <h2>7. Factors that affect the heating rate</h2>
+  <div class="two-col">
+    <div class="mini"><h3>Food properties</h3><p>Thickness, shape, moisture content, density, specific heat and thermal conductivity influence how quickly heat reaches the centre.</p></div>
+    <div class="mini"><h3>Operating conditions</h3><p>Air velocity, food loading, basket arrangement, preheating, contact with the tray and appliance control behaviour influence heat transfer.</p></div>
+  </div>
+
+  <h2>8. Check your understanding</h2>
+  <div class="quiz">
+    <p><strong>Question:</strong> An air fryer is set to 180°C. After 15 minutes, which statement is most scientifically appropriate?</p>
+    <button type="button" onclick="document.getElementById('gm-answer-a').classList.add('show');document.getElementById('gm-answer-a').textContent='Not quite. The set point controls the appliance environment; it does not make every part of the food reach 180°C. Try again.'">A. Every part of the food is at 180°C</button>
+    <button type="button" onclick="document.getElementById('gm-answer-a').classList.add('show');document.getElementById('gm-answer-a').innerHTML='<strong>Correct.</strong> The set point applies to the appliance’s temperature-control system. The food surface and centre have their own time-dependent temperature histories.'">B. The controller regulates the chamber; food temperature depends on transient heat transfer</button>
+    <div id="gm-answer-a" class="answer" aria-live="polite"></div>
+  </div>
+
+  <h2>9. Suggested classroom activity</h2>
+  <ol>
+    <li>Preheat an air fryer according to the manufacturer's instructions.</li>
+    <li>Use a suitable, food-safe temperature probe to measure the centre temperature of a test food at selected time intervals.</li>
+    <li>Record the chamber setting, cooking time, food dimensions and centre temperature.</li>
+    <li>Plot centre temperature against time and discuss the transient response.</li>
+    <li>Compare foods of different thicknesses while keeping other conditions as similar as possible.</li>
+  </ol>
+  <p class="caption"><strong>Safety:</strong> Do not insert an ordinary thermometer into an operating appliance unless it is specifically rated for that temperature and use. Follow the manufacturer's instructions, avoid touching hot components, and verify food safety using appropriate food-temperature guidance.</p>
+
+  <div class="callout">
+    <strong>Take-home message for engineering students</strong><br>
+    A temperature controller can regulate the surrounding thermal environment, but it does not instantaneously impose that temperature on an object. The object's temperature field evolves according to convection at its surface and transient conduction within it.
+  </div>
+  <footer style="border-top:1px solid #d8e3eb;margin-top:28px;padding-top:14px;color:#5b6b78;font-size:.9rem">
+    <strong>GNANA-MATH Learning Centre</strong> • Engineering Mathematics in Everyday Technology<br>
+    Topic: Transient Heat Transfer • Convective Boundary Conditions • Temperature Control
+  </footer>
+</article>

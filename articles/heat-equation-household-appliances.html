@@ -1,0 +1,361 @@
+<!-- GNANA-MATH | STANDARD HERO | Engineering Mathematics / Two-Dimensional Heat Equation Article
+     Paste into a WordPress "Custom HTML" block.
+     Diagrams are inline SVG; motion uses CSS/SVG animation plus one self-contained script (interactive 2-D simulator).
+     No external image files or libraries are required. -->
+<article class="gm-2dheat">
+  <style>
+    .gm-2dheat{--navy:#153451;--blue:#1976a8;--orange:#e87524;--ink:#243746;--muted:#5b6b78;--line:#d8e3eb;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.68;max-width:980px;margin:0 auto}
+    .gm-2dheat *{box-sizing:border-box}
+    .gm-2dheat h1,.gm-2dheat h2,.gm-2dheat h3{color:var(--navy);line-height:1.25}
+    .gm-2dheat h1{font-size:clamp(2rem,4vw,2.7rem);margin:.35em 0}
+    .gm-2dheat h2{font-size:1.65rem;margin:1.7em 0 .55em;border-bottom:2px solid #e8eef3;padding-bottom:.35em}
+    .gm-2dheat h3{font-size:1.15rem;margin:1em 0 .35em}
+    .gm-2dheat p{margin:.65em 0}
+    .gm-2dheat .eyebrow{color:var(--blue);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.82rem}
+    .gm-2dheat .lead{font-size:1.12rem;color:#385064}
+    .gm-2dheat .hero{background:linear-gradient(135deg,#eef6fb,#fff7ed);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px)}
+    .gm-2dheat .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+    .gm-2dheat .tag{display:inline-block;background:#e4f1f8;color:#15577d;padding:5px 11px;border-radius:20px;font-size:.82rem;font-weight:700;margin:4px 5px 0 0}
+    .gm-2dheat .figure{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:12px;margin:18px 0}
+    .gm-2dheat figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:7px}
+    .gm-2dheat .callout{border-left:5px solid var(--orange);background:#fff6ed;padding:15px 18px;border-radius:8px;margin:18px 0}
+    .gm-2dheat .bluebox{border-left:5px solid var(--blue);background:#eff7fb;padding:15px 18px;border-radius:8px;margin:18px 0}
+    .gm-2dheat .equation{background:#f3f6fa;border:1px solid var(--line);padding:15px;border-radius:10px;text-align:center;font-family:Georgia,serif;font-size:1.1rem;overflow-x:auto;margin:14px 0}
+    .gm-2dheat table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.96rem}
+    .gm-2dheat th,.gm-2dheat td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+    .gm-2dheat th{background:#eaf2f7;color:var(--navy)}
+    .gm-2dheat .caption{font-size:.9rem;color:var(--muted)}
+    .gm-2dheat .quiz{background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+    .gm-2dheat button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:6px 6px 0 0;font-size:.92rem}
+    .gm-2dheat button:focus-visible,.gm-2dheat input:focus-visible,.gm-2dheat select:focus-visible{outline:3px solid #f4bd55;outline-offset:2px}
+    .gm-2dheat .answer{display:none;background:#eaf6ee;border-radius:8px;padding:10px 12px;margin-top:10px}
+    .gm-2dheat .answer.show{display:block}
+    .gm-2dheat .flow{stroke-dasharray:9 8;animation:gm2-flow 2.2s linear infinite}
+    .gm-2dheat .pulse{animation:gm2-pulse 2.4s ease-in-out infinite}
+    .gm-2dheat .sim{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+    .gm-2dheat .sim canvas{width:100%;height:auto;display:block;border-radius:8px;background:#f7fafc;touch-action:pan-y;cursor:crosshair}
+    .gm-2dheat .ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin:12px 0}
+    .gm-2dheat .ctrl label{font-size:.88rem;color:var(--navy);font-weight:700;display:block}
+    .gm-2dheat .ctrl input[type=range],.gm-2dheat .ctrl select{width:100%;accent-color:#e87524}
+    .gm-2dheat .readout{font-family:Georgia,serif;background:#f3f6fa;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.93rem;margin-top:8px}
+    .gm-2dheat .gm-site-hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;background:#102a43;color:#fff;padding:clamp(34px,5.4vw,66px) clamp(22px,7.5vw,82px) 48px;margin:0 0 26px;border:0;border-radius:0;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:24px}
+    .gm-2dheat .gm-site-hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(174,196,218,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(174,196,218,.07) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 62%)}
+    .gm-2dheat .gm-site-hero-copy,.gm-2dheat .gm-site-hero-art,.gm-2dheat .gm-site-hero-bottom{position:relative;z-index:1}
+    .gm-2dheat .gm-site-hero .eyebrow{font:500 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#c5d4e2;margin:0 0 17px}
+    .gm-2dheat .gm-site-hero .eyebrow span{color:#e9c274}
+    .gm-2dheat .gm-site-hero h1{font:400 clamp(34px,4.3vw,55px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.045em;color:#fff;margin:0;max-width:650px}
+    .gm-2dheat .gm-site-hero h1 em{font-weight:400;color:#e9c274}
+    .gm-2dheat .gm-site-hero .lead{font:14px/1.8 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#d1dce7;max-width:520px;margin:19px 0 20px}
+    .gm-2dheat .gm-site-hero .tag{display:inline-block;border:1px solid rgba(233,194,116,.42);background:transparent;color:#e9c274;padding:5px 9px;font:9px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;margin:3px 5px 0 0}
+    .gm-2dheat .gm-site-hero-art{width:100%;max-width:440px;justify-self:end}
+    .gm-2dheat .gm-site-hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+    .gm-2dheat .gm-site-hero-art .gm-curve{stroke-dasharray:1;stroke-dashoffset:1;animation:gm-hero-curve-draw 3.4s cubic-bezier(.32,.04,.18,1) forwards}
+    @keyframes gm-hero-curve-draw{to{stroke-dashoffset:0}}
+    .gm-2dheat .gm-site-hero-art .gm-motion-points{display:inline}
+    .gm-2dheat .gm-site-hero-art .gm-static-points{display:none}
+    .gm-2dheat .gm-site-hero-note{font:9px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b9c7d5;letter-spacing:.02em;text-align:right;margin-top:-2px}
+    .gm-2dheat .gm-site-hero-bottom{position:absolute;left:clamp(22px,7.5vw,82px);right:clamp(22px,7.5vw,82px);bottom:16px;display:flex;justify-content:space-between;gap:12px;color:#9db0c2;font:8px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+    @media(max-width:700px){.gm-2dheat .gm-site-hero{grid-template-columns:1fr;min-height:0;padding:38px 22px 52px;gap:8px}.gm-2dheat .gm-site-hero h1{font-size:clamp(34px,9vw,45px)}.gm-2dheat .gm-site-hero .lead{font-size:13px;margin:15px 0}.gm-2dheat .gm-site-hero-art{width:76%;max-width:330px;justify-self:center;margin-top:10px}.gm-2dheat .gm-site-hero-bottom{left:22px;right:22px;bottom:12px;font-size:7px}.gm-2dheat .gm-site-hero-note{text-align:center}}
+    @media(prefers-reduced-motion:reduce){.gm-2dheat .gm-site-hero-art .gm-curve{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.gm-2dheat .gm-site-hero-art .gm-motion-points{display:none}.gm-2dheat .gm-site-hero-art .gm-static-points{display:inline}}
+    .gm-2dheat .fcanvas{width:100%;height:auto;display:block;border-radius:8px;background:#f7fafc}
+    @keyframes gm2-flow{to{stroke-dashoffset:-34}}
+    @keyframes gm2-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+    @media(max-width:700px){.gm-2dheat .hero-grid,.gm-2dheat .ctrl{grid-template-columns:1fr}.gm-2dheat table{font-size:.86rem}.gm-2dheat th,.gm-2dheat td{padding:7px}}
+    @media(prefers-reduced-motion:reduce){.gm-2dheat .flow,.gm-2dheat .pulse,.gm-2dheat svg *{animation:none!important}}
+  </style>
+
+  <header class="gm-site-hero" aria-labelledby="gm2-article-title">
+    <div class="gm-site-hero-grid" aria-hidden="true"></div>
+    <div class="gm-site-hero-copy">
+      <p class="eyebrow">MATHEMATICS <span>•</span> ENGINEERING <span>•</span> RESEARCH <span>•</span> AI</p>
+      <h1 id="gm2-article-title">Why Is an Iron’s Tip Cooler<br><em>than Its Heel?</em></h1>
+      <p class="lead">An electric iron, a roti tawa and a laptop base spread heat sideways across a thin plate. Explore the two-dimensional heat equation through Fourier series, numerical simulation and everyday appliances.</p>
+      <span class="tag">TWO-DIMENSIONAL HEAT EQUATION</span>
+      <span class="tag">FOURIER SERIES SOLUTION</span>
+      <span class="tag">FINITE DIFFERENCES</span>
+      </div>
+    <div class="gm-site-hero-art">
+      <svg viewBox="0 0 520 450" role="img" aria-labelledby="gm2-hero-visual-title gm2-hero-visual-desc">
+        <title id="gm2-hero-visual-title">GNANA-MATH mathematical curve and coordinate geometry</title>
+        <desc id="gm2-hero-visual-desc">A warm gold mathematical curve with two moving points across coordinate axes, a subtle grid and circular geometry, matching the GNANA-MATH website identity.</desc>
+        <defs>
+          <pattern id="gm2-article-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#90a8c3" stroke-opacity=".18" stroke-width="1"/></pattern>
+          <linearGradient id="gm2-article-wash" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8eb2d2" stop-opacity=".16"/><stop offset="1" stop-color="#bf9958" stop-opacity=".06"/></linearGradient>
+        </defs>
+        <rect width="520" height="450" fill="url(#gm2-article-grid)"/>
+        <circle cx="276" cy="226" r="153" fill="url(#gm2-article-wash)" stroke="#8eb2d2" stroke-opacity=".45"/>
+        <circle cx="276" cy="226" r="113" fill="none" stroke="#d3a958" stroke-opacity=".7" stroke-dasharray="3 8"/>
+        <path d="M94 355H463M130 386V72" fill="none" stroke="#d9e4ef" stroke-opacity=".55" stroke-width="1.5"/>
+        <path id="gm2-article-curve-path" class="gm-curve" pathLength="1" d="M82 320C140 327 155 98 224 133S302 354 374 283 409 174 466 142" fill="none" stroke="#e9c274" stroke-width="3"/>
+        <g fill="#f2f5f8" font-family="Georgia,serif"><text x="270" y="225" font-size="42">∇</text><text x="177" y="116" font-size="28">∫</text><text x="374" y="342" font-size="28">λ</text><text x="415" y="103" font-size="24">π</text></g>
+        <g class="gm-motion-points" aria-hidden="true">
+          <circle r="5" fill="#e9c274"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#gm2-article-curve-path"/></animateMotion></circle>
+          <circle r="5" fill="#e9c274"><animateMotion begin="4.5s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#gm2-article-curve-path"/></animateMotion></circle>
+        </g>
+        <g class="gm-static-points" aria-hidden="true"><circle cx="224" cy="133" r="5" fill="#e9c274"/><circle cx="374" cy="283" r="5" fill="#e9c274"/></g>
+      </svg>
+      <div class="gm-site-hero-note"><span style="color:#e9c274">●</span> MATHEMATICS · MODELLING · DISCOVERY</div>
+    </div>
+    <div class="gm-site-hero-bottom"><span>GNANA-MATH LEARNING CENTRE</span><span>ENGINEERING MATHEMATICS / PDE / HEAT TRANSFER</span></div>
+  </header>
+
+  <h2>1. Why one dimension is not enough</h2>
+  <p>In the air-fryer article, heat entered a food slab through its faces and travelled in one direction. Many household parts behave differently: they are <strong>thin plates</strong> whose heater covers only part of the plate. Heat then flows along the plate, in both the <em>x</em> and <em>y</em> directions, while the temperature across the small thickness stays nearly uniform.</p>
+  <div class="callout"><strong>Central idea:</strong> if the plate is thin and the thickness-direction Biot number is small, the three-dimensional problem collapses to a two-dimensional one: <em>T</em>(<em>x</em>, <em>y</em>, <em>t</em>).</div>
+
+  <h2>2. Three appliances, three heat-source patterns</h2>
+  <figure class="figure">
+    <svg viewBox="0 0 760 250" role="img" aria-label="Three schematic temperature fields: iron soleplate heated at the back, tawa heated at the centre, laptop base heated at a chip" style="width:100%;height:auto">
+      <defs>
+        <linearGradient id="gm2-iron" x1="0" x2="1"><stop offset="0" stop-color="#e8431f"/><stop offset=".45" stop-color="#f5b04b"/><stop offset="1" stop-color="#a9d3ea"/></linearGradient>
+        <radialGradient id="gm2-tawa"><stop offset="0" stop-color="#e8431f"/><stop offset=".45" stop-color="#f5b04b"/><stop offset="1" stop-color="#a9d3ea"/></radialGradient>
+        <radialGradient id="gm2-chip" cx=".62" cy=".4" r=".7"><stop offset="0" stop-color="#e8431f"/><stop offset=".35" stop-color="#f5b04b"/><stop offset="1" stop-color="#cfe6f2"/></radialGradient>
+      </defs>
+      <rect x="8" y="8" width="240" height="190" rx="12" fill="#fff" stroke="#d8e3eb"/>
+      <path d="M30 60H160Q215 60 225 100Q215 140 160 140H30Z" fill="url(#gm2-iron)" stroke="#526d80" stroke-width="3"/>
+      <rect x="30" y="60" width="22" height="80" fill="#8b2d10" class="pulse"/>
+      <path class="flow" d="M60 100H200" stroke="#7a3410" stroke-width="3" fill="none"/>
+      <text x="128" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#153451">Iron soleplate</text><text x="128" y="242" text-anchor="middle" font-size="12" fill="#5b6b78">heater at the back edge</text>
+      <rect x="260" y="8" width="240" height="190" rx="12" fill="#fff" stroke="#d8e3eb"/>
+      <circle cx="380" cy="103" r="78" fill="url(#gm2-tawa)" stroke="#526d80" stroke-width="3"/>
+      <circle cx="380" cy="103" r="22" fill="#8b2d10" class="pulse"/>
+      <circle cx="380" cy="103" r="30" fill="none" stroke="#7a3410" stroke-width="2.5"><animate attributeName="r" values="24;76;24" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="4s" repeatCount="indefinite"/></circle>
+      <text x="380" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#153451">Roti tawa / pan</text><text x="380" y="242" text-anchor="middle" font-size="12" fill="#5b6b78">burner under the centre</text>
+      <rect x="512" y="8" width="240" height="190" rx="12" fill="#fff" stroke="#d8e3eb"/>
+      <rect x="535" y="30" width="195" height="145" rx="10" fill="url(#gm2-chip)" stroke="#526d80" stroke-width="3"/>
+      <rect x="640" y="68" width="26" height="26" rx="4" fill="#8b2d10" class="pulse"/>
+      <circle cx="653" cy="81" r="20" fill="none" stroke="#7a3410" stroke-width="2.5"><animate attributeName="r" values="16;80;16" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="4s" repeatCount="indefinite"/></circle>
+      <text x="632" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#153451">Laptop base / heat spreader</text><text x="632" y="242" text-anchor="middle" font-size="12" fill="#5b6b78">small chip as a hot spot</text>
+    </svg>
+    <figcaption>Schematic temperature fields (not measured data): red is hottest, blue is coolest. Each plate has a different source pattern but obeys the same equation.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Appliance</th><th>Heat source</th><th>What the 2-D model explains</th></tr></thead>
+    <tbody>
+      <tr><td>Electric iron</td><td>Element near the heel (back) of the soleplate</td><td>Why the tip is cooler, and how soleplate material and cooling change the gradient</td></tr>
+      <tr><td>Roti tawa or frying pan</td><td>Burner under the central region</td><td>Hot centre, cooler rim; why thick or high-conductivity bases cook more evenly</td></tr>
+      <tr><td>Laptop base or phone back</td><td>Small chip beneath one spot</td><td>How a metal spreader turns a hot spot into a broader, cooler patch</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. The mathematical model</h2>
+  <h3>3.1 From three dimensions to two</h3>
+  <p>For a plate of thickness <em>d</em>, the temperature variation across the thickness is small when the Biot number <em>Bi</em> = <em>h d</em> / (2<em>k</em>) is much less than 1. For a 3 mm aluminium plate with <em>h</em> ≈ 15 W/m²·K, <em>Bi</em> is of order 10<sup>−4</sup>, so averaging over the thickness is well justified.</p>
+  <h3>3.2 Transient two-dimensional heat equation</h3>
+  <div class="equation"><i>∂T</i>/<i>∂t</i> = <i>α</i> ( <i>∂</i>²<i>T</i>/<i>∂x</i>² + <i>∂</i>²<i>T</i>/<i>∂y</i>² ) + <i>S</i>(<i>x</i>,<i>y</i>) / (<i>ρ c</i><sub>p</sub><i>d</i>) − (2<i>h</i> / (<i>ρ c</i><sub>p</sub><i>d</i>)) ( <i>T</i> − <i>T</i><sub>∞</sub> )</div>
+  <p>Here <em>α</em> = <em>k</em>/(<em>ρ c</em><sub>p</sub>) is the thermal diffusivity, <em>S</em>(<em>x</em>,<em>y</em>) is the heater power per unit plate area (non-zero only over the heater), and the last term represents convective loss from the two faces to surroundings at <em>T</em><sub>∞</sub>.</p>
+  <h3>3.3 Steady state and the Laplace equation</h3>
+  <p>If the plate reaches a steady state and a region has neither heater nor appreciable loss, the equation reduces to the Laplace equation, whose solutions are smooth and have no interior hot or cold spots:</p>
+  <div class="equation"><i>∂</i>²<i>T</i>/<i>∂x</i>² + <i>∂</i>²<i>T</i>/<i>∂y</i>² = 0</div>
+  <h3>3.4 Boundary and initial conditions</h3>
+  <ul>
+    <li><strong>Insulated edge:</strong> <em>∂T</em>/<em>∂n</em> = 0 (used in the simulator below).</li>
+    <li><strong>Convecting edge:</strong> −<em>k</em> <em>∂T</em>/<em>∂n</em> = <em>h</em> (<em>T</em> − <em>T</em><sub>∞</sub>).</li>
+    <li><strong>Initial condition:</strong> <em>T</em>(<em>x</em>,<em>y</em>,0) = <em>T</em><sub>∞</sub> (appliance starts at room temperature).</li>
+  </ul>
+  <div class="bluebox"><strong>Appliance control:</strong> as in the air fryer, a thermostat switches the heater. The simulator therefore turns the heater off when its average temperature exceeds 200°C and back on when it falls below.</div>
+
+  <h2>4. The Fourier series solution</h2>
+  <p>In the engineering curriculum, the heat equation is solved by separation of variables and a Fourier series. To keep the mathematics clean, consider the loss-free equation for the excess temperature <em>u</em> = <em>T</em> − <em>T</em><sub>∞</sub> on a rectangular plate 0 &lt; <em>x</em> &lt; <em>a</em>, 0 &lt; <em>y</em> &lt; <em>b</em>, whose edges are held at ambient temperature, with a given initial temperature <em>f</em>(<em>x</em>,<em>y</em>):</p>
+  <div class="equation"><i>u</i><sub><i>t</i></sub> = <i>α</i> ( <i>u</i><sub><i>xx</i></sub> + <i>u</i><sub><i>yy</i></sub> ),  <i>u</i> = 0 on all four edges,  <i>u</i>(<i>x</i>,<i>y</i>,0) = <i>f</i>(<i>x</i>,<i>y</i>)</div>
+  <h3>4.1 Separation of variables</h3>
+  <p>Assume a product solution <em>u</em> = <em>X</em>(<em>x</em>) <em>Y</em>(<em>y</em>) <em>θ</em>(<em>t</em>). Substituting and dividing by <em>XYθ</em> gives <em>θ′</em>/(<em>αθ</em>) = <em>X″</em>/<em>X</em> + <em>Y″</em>/<em>Y</em>. The left side depends on <em>t</em> alone and the right side on <em>x</em> and <em>y</em> alone, so both equal a constant, which must be negative for a decaying solution. Each variable then obeys its own ordinary differential equation, and the zero edge values leave only sine eigenfunctions:</p>
+  <div class="equation"><i>X</i><sub><i>m</i></sub>(<i>x</i>) = sin(<i>mπx</i>/<i>a</i>),  <i>Y</i><sub><i>n</i></sub>(<i>y</i>) = sin(<i>nπy</i>/<i>b</i>),  <i>θ</i><sub><i>mn</i></sub>(<i>t</i>) = e<sup>−<i>λ</i><sub><i>mn</i></sub><i>t</i></sup>,  <i>λ</i><sub><i>mn</i></sub> = <i>απ</i>² ( <i>m</i>²/<i>a</i>² + <i>n</i>²/<i>b</i>² )</div>
+  <h3>4.2 Superposition and the double Fourier sine series</h3>
+  <p>Because the equation is linear, any sum of these modes is also a solution. Matching the initial condition requires expanding <em>f</em> in a double sine series, and orthogonality of the sines gives the coefficients directly:</p>
+  <div class="equation"><i>u</i>(<i>x</i>,<i>y</i>,<i>t</i>) = Σ<sub><i>m</i>=1</sub><sup>∞</sup> Σ<sub><i>n</i>=1</sub><sup>∞</sup> <i>B</i><sub><i>mn</i></sub> sin(<i>mπx</i>/<i>a</i>) sin(<i>nπy</i>/<i>b</i>) e<sup>−<i>λ</i><sub><i>mn</i></sub><i>t</i></sup>,  <i>B</i><sub><i>mn</i></sub> = (4/<i>ab</i>) ∫<sub>0</sub><sup><i>a</i></sup>∫<sub>0</sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>,<i>y</i>) sin(<i>mπx</i>/<i>a</i>) sin(<i>nπy</i>/<i>b</i>) d<i>y</i> d<i>x</i></div>
+  <h3>4.3 Worked case: a uniformly hot plate that is switched off</h3>
+  <p>Let the plate start uniformly hot, <em>f</em> = <em>u</em><sub>0</sub>, as a tawa does just after the burner is turned off while its rim is cooled. The integrals give <em>B</em><sub><em>mn</em></sub> = 16<em>u</em><sub>0</sub>/(<em>π</em>²<em>mn</em>) when both <em>m</em> and <em>n</em> are odd, and zero otherwise:</p>
+  <div class="equation"><i>u</i>(<i>x</i>,<i>y</i>,<i>t</i>) = (16<i>u</i><sub>0</sub>/<i>π</i>²) Σ<sub><i>m</i>,<i>n</i> odd</sub> (1/<i>mn</i>) sin(<i>mπx</i>/<i>a</i>) sin(<i>nπy</i>/<i>b</i>) e<sup>−<i>λ</i><sub><i>mn</i></sub><i>t</i></sup></div>
+  <p>Higher modes have larger <em>λ</em><sub><em>mn</em></sub> and die out first, so after a short time the field is dominated by the (1,1) mode alone, a single smooth hill whose height decays as e<sup>−<em>λ</em><sub>11</sub><em>t</em></sup>. If the plate also loses heat from its faces, the term −<em>m</em><sub>L</sub><em>u</em> with <em>m</em><sub>L</sub> = 2<em>h</em>/(<em>ρc</em><sub>p</sub><em>d</em>) simply multiplies the whole solution by e<sup>−<em>m</em><sub>L</sub><em>t</em></sup>. For insulated edges, the sine series is replaced by a cosine series.</p>
+  <table>
+    <thead><tr><th>Mode (<em>m</em>,<em>n</em>)</th><th>Coefficient <em>B</em><sub><em>mn</em></sub>/<em>u</em><sub>0</sub></th><th>Time constant 1/<em>λ</em>, aluminium</th><th>Time constant 1/<em>λ</em>, stainless steel</th></tr></thead>
+    <tbody>
+      <tr><td>(1,1)</td><td>1.621</td><td>30 s</td><td>729 s (about 12 min)</td></tr>
+      <tr><td>(1,3)</td><td>0.540</td><td>4.4 s</td><td>108 s</td></tr>
+      <tr><td>(3,3)</td><td>0.180</td><td>3.3 s</td><td>81 s</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">Values for a 32 cm × 20 cm plate (<em>α</em> ≈ 9.7×10<sup>−5</sup> m²/s for aluminium and 4×10<sup>−6</sup> m²/s for stainless steel).</p>
+
+  <h3>4.4 Explore the Fourier approximation</h3>
+  <p>The explorer below sums the series for the uniformly hot plate (initially 180°C, edges at 25°C). Increase the number of terms and watch the approximation sharpen, then move the time slider and see how quickly the higher modes disappear. At <em>t</em> = 0 the series converges slowly near the edges, because a uniform initial value is being represented by sines that vanish there (the Gibbs oscillations); a very short time later, a handful of terms is already accurate.</p>
+  <div class="sim">
+    <canvas id="gm2-fc" class="fcanvas" width="768" height="400" role="img" aria-label="Colour map of the Fourier partial-sum temperature on a plate with ambient edges"></canvas>
+    <div class="ctrl">
+      <div><label for="gm2-fn">Terms per direction (odd modes): <span id="gm2-fnv">3</span></label><input id="gm2-fn" type="range" min="1" max="25" step="1" value="3"></div>
+      <div><label for="gm2-ft">Time: <span id="gm2-ftv">0</span> s</label><input id="gm2-ft" type="range" min="0" max="600" step="1" value="0"></div>
+      <div><label for="gm2-fm">Plate material</label><select id="gm2-fm"><option value="9.7e-5">Aluminium</option><option value="1.2e-5">Cast iron</option><option value="4e-6">Stainless steel</option></select></div>
+    </div>
+    <button type="button" id="gm2-fplay">Animate time</button>
+    <div class="readout" id="gm2-fread">Loading…</div>
+  </div>
+  <script>
+  (function(){
+    var cv=document.getElementById('gm2-fc'); if(!cv||!cv.getContext) return;
+    var c=cv.getContext('2d'), NX=64, NY=40, CS=12, A=0.32, B=0.20, U0=155, Ta=25, Tlo=20, Thi=180, PI=Math.PI;
+    var $=function(i){return document.getElementById(i)}, anim=false, last=null;
+    var stops=[[0,30,60,160],[.25,40,160,210],[.5,250,225,80],[.75,240,130,40],[1,200,30,20]];
+    function col(v){var f=(v-Tlo)/(Thi-Tlo); f=f<0?0:f>1?1:f; var k=1; while(k<4&&f>stops[k][0])k++; var a=stops[k-1],b=stops[k],u=(f-a[0])/(b[0]-a[0]);
+      return 'rgb('+((a[1]+u*(b[1]-a[1]))|0)+','+((a[2]+u*(b[2]-a[2]))|0)+','+((a[3]+u*(b[3]-a[3]))|0)+')';}
+    // Temperature from the double sine series using N odd modes per direction (m = 2k+1).
+    function point(x,y,t,al,N){var s=0;
+      for(var p=0;p<N;p++){var m=2*p+1,sx=Math.sin(m*PI*x/A);
+        for(var q=0;q<N;q++){var n=2*q+1,lam=al*PI*PI*(m*m/(A*A)+n*n/(B*B));
+          s+=sx*Math.sin(n*PI*y/B)*Math.exp(-lam*t)/(m*n);}}
+      return Ta+16*U0/(PI*PI)*s;}
+    function draw(){var N=+$('gm2-fn').value, t=+$('gm2-ft').value, al=+$('gm2-fm').value;
+      $('gm2-fnv').textContent=N; $('gm2-ftv').textContent=t;
+      // Separable evaluation: G[m][j] = sum_n coefficient * sin(n pi y/b), then combine with sin(m pi x/a).
+      var sinX=[],G=[]; 
+      for(var p=0;p<N;p++){var m=2*p+1; sinX.push([]); G.push([]);
+        for(var i=0;i<NX;i++) sinX[p].push(Math.sin(m*PI*(i+.5)/NX));
+        for(var j=0;j<NY;j++){var g=0; for(var q=0;q<N;q++){var n=2*q+1,lam=al*PI*PI*(m*m/(A*A)+n*n/(B*B));
+          g+=Math.sin(n*PI*(j+.5)/NY)*Math.exp(-lam*t)/(m*n);} G[p].push(g);}}
+      var mx=-1e9;
+      for(var j=0;j<NY;j++)for(var i=0;i<NX;i++){var s=0; for(var p=0;p<N;p++)s+=sinX[p][i]*G[p][j];
+        var v=Ta+16*U0/(PI*PI)*s; if(v>mx)mx=v; c.fillStyle=col(v); c.fillRect(i*CS,j*CS,CS,CS);}
+      c.strokeStyle='#153451'; c.lineWidth=3; c.strokeRect(1.5,1.5,NX*CS-3,NY*CS-3);
+      var cN=point(A/2,B/2,t,al,N), cR=point(A/2,B/2,t,al,60);
+      $('gm2-fread').textContent='t = '+t+' s   centre with '+N+'×'+N+' odd modes: '+cN.toFixed(1)+'°C   reference (60×60): '+cR.toFixed(1)+'°C   hottest cell '+mx.toFixed(0)+'°C   (colour scale 20–180°C, edges fixed at 25°C)';}
+    function loop(now){ if(anim){ if(last===null)last=now; var r=Math.min((now-last)/1000,.1); last=now;
+        var tt=+$('gm2-ft').value+r*30; if(tt>600)tt=0; $('gm2-ft').value=tt; draw(); } else last=null; requestAnimationFrame(loop);}
+    ['gm2-fn','gm2-ft','gm2-fm'].forEach(function(id){$(id).oninput=draw;});
+    $('gm2-fplay').onclick=function(){anim=!anim;this.textContent=anim?'Stop animation':'Animate time';};
+    draw(); requestAnimationFrame(loop);
+  })();
+  </script>
+
+  <h2>5. Solving it numerically: the five-point stencil</h2>
+  <p>On a grid with spacing Δ<em>x</em> = Δ<em>y</em>, the explicit (FTCS) update for an interior node uses the node and its four neighbours:</p>
+  <div class="equation"><i>T</i><sub><i>i</i>,<i>j</i></sub><sup><i>n</i>+1</sup> = <i>T</i><sub><i>i</i>,<i>j</i></sub><sup><i>n</i></sup> + <i>r</i> ( <i>T</i><sub><i>i</i>+1,<i>j</i></sub><sup><i>n</i></sup> + <i>T</i><sub><i>i</i>−1,<i>j</i></sub><sup><i>n</i></sup> + <i>T</i><sub><i>i</i>,<i>j</i>+1</sub><sup><i>n</i></sup> + <i>T</i><sub><i>i</i>,<i>j</i>−1</sub><sup><i>n</i></sup> − 4<i>T</i><sub><i>i</i>,<i>j</i></sub><sup><i>n</i></sup> ),  <i>r</i> = <i>α</i>Δ<i>t</i>/Δ<i>x</i>²</div>
+  <figure class="figure">
+    <svg viewBox="0 0 420 230" role="img" aria-label="Five-point stencil: centre node updated from four neighbours" style="width:100%;height:auto">
+      <g stroke="#c4d3dd" stroke-width="1.5"><path d="M60 115H360M210 20V210"/></g>
+      <g class="flow" stroke="#e87524" stroke-width="3" fill="none"><path d="M140 115H190"/><path d="M280 115H230"/><path d="M210 55V95"/><path d="M210 175V135"/></g>
+      <g fill="#1976a8"><circle cx="130" cy="115" r="12"/><circle cx="290" cy="115" r="12"/><circle cx="210" cy="45" r="12"/><circle cx="210" cy="185" r="12"/></g>
+      <circle cx="210" cy="115" r="16" fill="#e87524" class="pulse"/>
+      <g font-size="14" fill="#153451" font-style="italic"><text x="226" y="106">T<tspan font-size="10" dy="3">i,j</tspan></text><text x="38" y="141">T<tspan font-size="10" dy="3">i−1,j</tspan></text><text x="302" y="141">T<tspan font-size="10" dy="3">i+1,j</tspan></text><text x="226" y="40">T<tspan font-size="10" dy="3">i,j+1</tspan></text><text x="226" y="200">T<tspan font-size="10" dy="3">i,j−1</tspan></text></g>
+    </svg>
+    <figcaption>Each node is updated from its four neighbours: the new temperature is pulled towards their average.</figcaption>
+  </figure>
+  <div class="callout"><strong>Stability:</strong> the explicit scheme is stable only if <em>r</em> ≤ 1/4 in two dimensions (compared with <em>r</em> ≤ 1/2 in one dimension). Doubling the grid resolution therefore requires roughly four times smaller time steps.</div>
+
+  <h2>6. Interactive two-dimensional simulator</h2>
+  <p>Choose an appliance preset, a plate material and a heater intensity. You can also <strong>click or drag on the plate to add heater cells</strong>, and hover to read the local temperature. The plate is idealised as a 32 cm × 20 cm rectangle, 3 mm thick, with insulated edges and the same volumetric heat capacity for every material (ρc<sub>p</sub> ≈ 2.4 MJ/m³·K); only the diffusivity changes.</p>
+  <div class="sim">
+    <canvas id="gm2-sim" width="768" height="520" role="img" aria-label="Animated colour map of plate temperature with a heater region"></canvas>
+    <div class="ctrl">
+      <div><label for="gm2-mat">Plate material</label><select id="gm2-mat"><option value="1.1e-4">Copper (α ≈ 1.1×10⁻⁴ m²/s)</option><option value="9.7e-5" selected>Aluminium (α ≈ 9.7×10⁻⁵)</option><option value="1.2e-5">Cast iron (α ≈ 1.2×10⁻⁵)</option><option value="4e-6">Stainless steel (α ≈ 4×10⁻⁶)</option></select></div>
+      <div><label for="gm2-q">Heater intensity: <span id="gm2-qv">3</span></label><input id="gm2-q" type="range" min="1" max="5" step="1" value="3"></div>
+      <div><label for="gm2-h">Surface cooling h: <span id="gm2-hv">15</span> W/m²·K</label><input id="gm2-h" type="range" min="5" max="50" step="5" value="15"></div>
+    </div>
+    <button type="button" id="gm2-iron">Iron (back-edge heater)</button><button type="button" id="gm2-tawa">Tawa (central burner)</button><button type="button" id="gm2-chip">Laptop chip (hot spot)</button><button type="button" id="gm2-clear">Clear heater &amp; cool</button><button type="button" id="gm2-play">Pause</button>
+    <label style="display:inline-block;margin-left:8px;font-size:.9rem"><input type="checkbox" id="gm2-iso" checked> Show isotherms</label>
+    <div class="readout" id="gm2-read">Loading…</div>
+  </div>
+  <p class="caption">The simulator is a teaching model: constant properties, insulated edges, no radiation and a simple thermostat. It illustrates trends, not the performance of any particular product.</p>
+  <script>
+  (function(){
+    var cv=document.getElementById('gm2-sim'); if(!cv||!cv.getContext) return;
+    var c=cv.getContext('2d'), NX=64, NY=40, CS=12, dx=0.005, Ta=25, Tlo=20, Thi=220, Tcut=200, rcd=7200; // rcd = rho*cp*d (J/m2K)
+    var $=function(i){return document.getElementById(i)};
+    var T=new Float32Array(NX*NY), Tn=new Float32Array(NX*NY), S=new Uint8Array(NX*NY);
+    var running=true, vis=false, last=null, t=0, heaterOn=true, probe=-1, painting=false;
+    // Colour look-up table: blue -> cyan -> yellow -> orange -> red
+    var stops=[[0,30,60,160],[.25,40,160,210],[.5,250,225,80],[.75,240,130,40],[1,200,30,20]], lut=[];
+    for(var q=0;q<256;q++){var f=q/255,k=1; while(k<4&&f>stops[k][0])k++; var a=stops[k-1],b=stops[k],u=(f-a[0])/(b[0]-a[0]);
+      lut.push('rgb('+((a[1]+u*(b[1]-a[1]))|0)+','+((a[2]+u*(b[2]-a[2]))|0)+','+((a[3]+u*(b[3]-a[3]))|0)+')');}
+    function lutIdx(v){var f=(v-Tlo)/(Thi-Tlo); return f<0?0:f>1?255:(f*255)|0;}
+    function clearSrc(){S.fill(0);} function setCell(i,j){if(i>=0&&i<NX&&j>=0&&j<NY)S[j*NX+i]=1;}
+    function coolDown(){T.fill(Ta);t=0;}
+    function preset(name){clearSrc();coolDown();
+      for(var j=0;j<NY;j++)for(var i=0;i<NX;i++){
+        if(name==='iron'&&i<8)setCell(i,j);
+        if(name==='tawa'&&Math.pow(i-31.5,2)+Math.pow(j-19.5,2)<=64)setCell(i,j);
+        if(name==='chip'&&i>=40&&i<=45&&j>=11&&j<=16)setCell(i,j);}}
+    // Explicit 5-point finite-difference step with insulated edges, heater source and convective face loss.
+    function step(dt,al,Q,m){var r=al*dt/(dx*dx);
+      for(var j=0;j<NY;j++){for(var i=0;i<NX;i++){var id=j*NX+i, v=T[id];
+        var L=i>0?T[id-1]:v, R=i<NX-1?T[id+1]:v, U=j>0?T[id-NX]:v, D=j<NY-1?T[id+NX]:v;
+        Tn[id]=v+r*(L+R+U+D-4*v)+dt*((heaterOn&&S[id]?Q:0)-m*(v-Ta));}}
+      var s=T;T=Tn;Tn=s;t+=dt;}
+    function cell(e){var b=cv.getBoundingClientRect(),sc=cv.width/b.width; return [Math.floor((e.clientX-b.left)*sc/CS),Math.floor((e.clientY-b.top)*sc/CS)];}
+    function paint(e){var p=cell(e); for(var a=-2;a<=2;a++)for(var b=-2;b<=2;b++)if(a*a+b*b<=5)setCell(p[0]+a,p[1]+b);}
+    cv.addEventListener('pointerdown',function(e){painting=true;paint(e);});
+    window.addEventListener('pointerup',function(){painting=false;});
+    cv.addEventListener('pointermove',function(e){var p=cell(e); probe=(p[0]>=0&&p[0]<NX&&p[1]>=0&&p[1]<NY)?p[1]*NX+p[0]:-1; if(painting)paint(e);});
+    cv.addEventListener('pointerleave',function(){probe=-1;});
+    function draw(){var mx=-1e9,mn=1e9,hs=0,hn=0;
+      for(var j=0;j<NY;j++)for(var i=0;i<NX;i++){var id=j*NX+i,v=T[id]; if(v>mx)mx=v; if(v<mn)mn=v; if(S[id]){hs+=v;hn++;}
+        c.fillStyle=lut[lutIdx(v)]; c.fillRect(i*CS,j*CS,CS,CS);}
+      if($('gm2-iso').checked){c.fillStyle='rgba(30,30,30,.55)';
+        for(var j=0;j<NY-1;j++)for(var i=0;i<NX-1;i++){var id=j*NX+i,b=Math.floor(T[id]/20);
+          if(Math.floor(T[id+1]/20)!==b)c.fillRect((i+1)*CS-1,j*CS,2,CS); if(Math.floor(T[id+NX]/20)!==b)c.fillRect(i*CS,(j+1)*CS-1,CS,2);}}
+      c.strokeStyle='#ffffff'; c.lineWidth=2; // outline heater cells
+      for(var j=0;j<NY;j++)for(var i=0;i<NX;i++)if(S[j*NX+i]){var id=j*NX+i;
+        if(i===0||!S[id-1]){c.beginPath();c.moveTo(i*CS,j*CS);c.lineTo(i*CS,j*CS+CS);c.stroke();}
+        if(i===NX-1||!S[id+1]){c.beginPath();c.moveTo(i*CS+CS,j*CS);c.lineTo(i*CS+CS,j*CS+CS);c.stroke();}
+        if(j===0||!S[id-NX]){c.beginPath();c.moveTo(i*CS,j*CS);c.lineTo(i*CS+CS,j*CS);c.stroke();}
+        if(j===NY-1||!S[id+NX]){c.beginPath();c.moveTo(i*CS,j*CS+CS);c.lineTo(i*CS+CS,j*CS+CS);c.stroke();}}
+      if(probe>=0){var pi=probe%NX,pj=(probe/NX)|0; c.strokeStyle='#153451'; c.lineWidth=2; c.beginPath(); c.arc(pi*CS+CS/2,pj*CS+CS/2,8,0,6.283); c.stroke();}
+      for(var q=0;q<256;q++){c.fillStyle=lut[q]; c.fillRect(24+q*2.8,492,3,14);}
+      c.fillStyle='#153451'; c.font='13px Arial'; c.fillText('20°C',24,517); c.fillText('220°C',700,517); c.fillText('Colour scale',330,517);
+      var hm=hn?hs/hn:0;
+      $('gm2-read').textContent='t = '+(t/60).toFixed(1)+' min   hottest '+mx.toFixed(0)+'°C   coolest '+mn.toFixed(0)+'°C   spread '+(mx-mn).toFixed(0)+'°C   heater '+(hn?(heaterOn?'ON':'OFF (thermostat)'):'none')+(probe>=0?'   |   probe '+T[probe].toFixed(0)+'°C':'');
+      return hn?hm:0;}
+    function frame(now){var hm=0;
+      if(vis&&running){if(last===null)last=now; var real=Math.min((now-last)/1000,.1); last=now;
+        var al=parseFloat($('gm2-mat').value), Q=0.4*parseFloat($('gm2-q').value), m=2*parseFloat($('gm2-h').value)/rcd;
+        var dt=Math.min(0.2*dx*dx/al,0.5), target=t+real*40, n=0;
+        var hs=0,hn=0; for(var a=0;a<T.length;a++)if(S[a]){hs+=T[a];hn++;} if(hn){heaterOn=heaterOn?(hs/hn<Tcut):(hs/hn<Tcut-5);} else heaterOn=false;
+        while(t<target&&n<1500){step(dt,al,Q,m);n++;}
+      } else last=null;
+      draw(); requestAnimationFrame(frame);}
+    $('gm2-q').oninput=function(){$('gm2-qv').textContent=this.value;};
+    $('gm2-h').oninput=function(){$('gm2-hv').textContent=this.value;};
+    $('gm2-iron').onclick=function(){preset('iron');}; $('gm2-tawa').onclick=function(){preset('tawa');}; $('gm2-chip').onclick=function(){preset('chip');};
+    $('gm2-clear').onclick=function(){clearSrc();coolDown();};
+    $('gm2-play').onclick=function(){running=!running;this.textContent=running?'Pause':'Play';last=null;};
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){running=false;$('gm2-play').textContent='Play';}
+    if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(cv);} else vis=true;
+    preset('iron'); requestAnimationFrame(frame);
+  })();
+  </script>
+
+  <h2>7. What to look for</h2>
+  <table>
+    <thead><tr><th>Experiment</th><th>Expected observation</th><th>Mathematical reason</th></tr></thead>
+    <tbody>
+      <tr><td>Iron preset: stainless steel, then copper</td><td>With copper the plate warms far more evenly and the tip warms much sooner; stainless leaves a very cold tip for minutes</td><td>Larger <em>α</em> speeds lateral diffusion, flattening ∇<sup>2</sup><em>T</em> gradients</td></tr>
+      <tr><td>Tawa preset: cast iron, then aluminium</td><td>Aluminium spreads the heat across the rim; cast iron keeps a hot centre longer</td><td>Diffusion time across a plate scales as <em>L</em><sup>2</sup>/<em>α</em></td></tr>
+      <tr><td>Laptop chip: raise <em>h</em></td><td>Lower peak temperature and a smaller warm patch</td><td>The loss term −(2<em>h</em>/<em>ρc</em><sub>p</sub><em>d</em>)(<em>T</em> − <em>T</em><sub>∞</sub>) removes heat before it spreads</td></tr>
+      <tr><td>Click to add an extra heater</td><td>Isotherms bend around both sources</td><td>The solution is a superposition of smooth, source-driven fields</td></tr>
+    </tbody>
+  </table>
+  <p>The isotherms (dark contour lines) mark equal temperature. Heat flows perpendicular to them, from hot to cold, which is why they crowd together where the temperature drops quickly.</p>
+
+  <h2>8. Check your understanding</h2>
+  <div class="quiz">
+    <p><strong>Question:</strong> Which change would most directly reduce the temperature difference between an iron’s heel and tip in the 2-D model?</p>
+    <button type="button" onclick="document.getElementById('gm2-ans').classList.add('show')">A. Use a soleplate material with lower diffusivity</button>
+    <button type="button" onclick="document.getElementById('gm2-ans').classList.add('show')">B. Use a soleplate material with higher diffusivity</button>
+    <button type="button" onclick="document.getElementById('gm2-ans').classList.add('show')">C. Increase surface cooling</button>
+    <div id="gm2-ans" class="answer" aria-live="polite"><strong>Correct concept: B.</strong> Higher diffusivity spreads heat laterally faster, so the steady temperature field becomes more uniform. Stronger surface cooling (C) generally widens the heel-to-tip difference, because heat is lost before it reaches the tip.</div>
+  </div>
+
+  <h2>9. Suggested classroom activity</h2>
+  <ol>
+    <li>Heat a flat tawa or pan on a stove with a small amount of heat, then switch the stove off before measuring.</li>
+    <li>Using an infrared thermometer, record surface temperatures at the centre and at several points along one radius.</li>
+    <li>Plot temperature against distance from the centre and compare with the simulator’s tawa preset for a similar material.</li>
+    <li>Repeat with a thicker pan or one of different material, and discuss the role of diffusivity.</li>
+  </ol>
+  <p class="caption"><strong>Safety:</strong> Handle hot cookware with suitable protection, keep children away, never leave a hot stove unattended, and note that infrared readings on shiny metal can be unreliable because of low emissivity.</p>
+
+  <div class="callout"><strong>Take-home message for engineering students</strong><br>When a heater covers only part of a thin plate, temperature depends on two space variables. The two-dimensional heat equation, with its source and loss terms, explains hot spots, cold tips and why high-conductivity plates cook, iron and cool more evenly.</div>
+  <footer style="border-top:1px solid #d8e3eb;margin-top:28px;padding-top:14px;color:#5b6b78;font-size:.9rem">
+    <strong>GNANA-MATH Learning Centre</strong> • Engineering Mathematics in Everyday Technology<br>
+    Topic: Two-Dimensional Heat Equation • Laplace Equation • Finite-Difference Methods
+  </footer>
+</article>

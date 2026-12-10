@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>கணக்கில் புலி · The Tiger and the Professor</title>
+<meta name="claude:search" content="An animated Tamil and English maths comedy: a tiger asks a professor the way back to its cage. Shows why the distance formula is not enough and how a weighted shortest-path method (Dijkstra, A*) finds the safest route. Voice-over with subtitles, canvas animations and equations. Resembles an educational cartoon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2a22;--mu:#52625a;--ac:#b85a08;--bd:#ddd8c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a14;--card:#15251c;--tx:#e8efe9;--mu:#9fb3a7;--ac:#f2a03d;--bd:#26402f}}
+:root[data-theme="dark"]{--bg:#0e1a14;--card:#15251c;--tx:#e8efe9;--mu:#9fb3a7;--ac:#f2a03d;--bd:#26402f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,"Noto Sans Tamil","Nirmala UI",Latha,serif}
+.hero{background:linear-gradient(135deg,#07130c,#1b3d27 60%,#7a3d05);color:#fff;padding:22px 18px 30px;text-align:center}
+.by{font:600 13px system-ui,sans-serif;letter-spacing:.04em;color:#ffd9a0}.by small{display:block;font-weight:400;color:#cfe0d3}
+.hero h1{margin:14px auto 6px;font-size:clamp(24px,5.5vw,38px);line-height:1.25;max-width:820px}.hero p{margin:0 auto;max-width:700px;color:#d6e6da}
+.tag{display:inline-block;margin-top:12px;padding:3px 12px;border:1px solid #ffb347;border-radius:20px;font:12px system-ui,sans-serif;color:#ffb347}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:13px system-ui,sans-serif}
+.bar button,.chips button,.lis{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.bar select{max-width:150px;padding:5px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}.chips button{background:var(--card);color:var(--tx);border:1px solid var(--bd);white-space:nowrap}.chips button.on{background:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:16px 0;transition:.3s}.card.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.card h2{margin:0 0 8px;font-size:20px}canvas{width:100%;height:auto;border-radius:8px;display:block;background:#14301f}
+.sub{background:#000;color:#fff;border-radius:6px;padding:8px 10px;margin-top:6px;min-height:4.4em;font-size:16px;line-height:1.5}.sub i{color:#ffd9a0;font-size:13px;font-family:system-ui,sans-serif}
+.eq{overflow-x:auto;padding:6px 0}.card li{color:var(--mu);margin:2px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{border:1px solid var(--bd);padding:8px;text-align:left}th{background:var(--ac);color:#fff}
+.note{font:13px system-ui,sans-serif;color:var(--mu);border-left:3px solid var(--ac);padding-left:10px}
+.close{background:linear-gradient(135deg,#1b3d27,#7a3d05);color:#fff;border-radius:12px;padding:18px;margin:18px 0}
+</style></head><body>
+<header class="hero">
+<div class="by">By Vaitheeswaran Gnanaraj<small>Retired Professor of Mathematics, Thiagarajar College of Engineering, Madurai</small></div>
+<h1>கணக்கில் புலி · Episode 01<br>The Tiger and the Professor</h1>
+<p>Why the distance formula alone cannot lead a tiger home, and how a weighted shortest path reaches the cage safely.</p>
+<span class="tag">GNANA-MATH · Tamil Maths Comedy</span></header>
+<div class="bar"><button id="bp">▶ Play full tour</button><button id="bz">⏸ Pause</button><button id="bs">■ Stop</button>
+<select id="lg" aria-label="Language"><option value="ta">தமிழ் voice</option><option value="en">English voice</option></select>
+<select id="vs" aria-label="Voice"></select><select id="sp" aria-label="Speed"><option value=".8">0.8×</option><option value=".95" selected>1×</option><option value="1.15">1.2×</option></select><span id="pg"></span></div>
+<main class="wrap">
+<p class="note">இது ஒரு கற்பனை நகைச்சுவை அனிமேஷன். This is a fictional comedy animation, inspired by the news of the Vandalur tiger. Never approach a real tiger or lead it anywhere; call 112 and leave the rescue to the Forest Department.</p>
+<nav class="chips" id="ch"></nav><div id="cards"></div>
+<h2>Three routes compared</h2>
+<div class="tw"><table><tr><th>Route</th><th>Length (units)</th><th>Risk on the way</th><th>Cost J (λ = 2)</th></tr>
+<tr><td>Straight line</td><td>17.9</td><td>Crosses the lake and the crowded road, not walkable</td><td>—</td></tr>
+<tr><td>North route</td><td>20.4</td><td>Surface crossing of the crowded main road</td><td>45.9</td></tr>
+<tr><td><b>South route</b></td><td>20.9</td><td>Quiet culvert under the road</td><td><b>27.2</b></td></tr></table></div>
+<div class="close"><b>Closing thought.</b> The distance formula tells us how far; a weighted graph tells us how to go. கணிதம் வாழ்க்கைக்கு வழிகாட்டும்: mathematics guides us even when the way is not known.</div>
+</main>
+<script>
+const em=(g,c,x,y,s,f)=>{g.save();g.translate(x,y);if(f)g.scale(-1,1);g.font=s+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText(c,0,0);g.restore()};
+const tx=(g,s,x,y,c="#fff",z=14)=>{g.fillStyle=c;g.font="bold "+z+"px system-ui,sans-serif";g.fillText(s,x,y)};
+// ---- graph model: junction coordinates, edges with risk r, cost = length*(1+2r) ----
+const X=x=>20+x*34,Y=y=>272-y*21.5;
+const N=[[2,2],[4,7],[6,2],[8,10],[9,3],[12,3],[12,10],[15,3],[16,7],[18,10]];
+const E=[[0,1,.2],[0,2,.1],[1,3,.3],[2,4,.1],[4,5,.1],[3,6,.3],[5,7,.2],[6,9,1.5],[7,8,.2],[8,9,.2]];
+const len=(a,b)=>Math.hypot(N[a][0]-N[b][0],N[a][1]-N[b][1]),cost=e=>len(e[0],e[1])*(1+2*e[2]);
+// Dijkstra: settle the cheapest unsettled junction, relax its neighbours; returns costs, parents and settling order
+function dij(){const D=N.map(()=>1e9),pv=[],dn=[],ord=[];D[0]=0;for(let k=0;k<N.length;k++){let u=-1;D.forEach((d,i)=>{if(!dn[i]&&(u<0||d<D[u]))u=i});dn[u]=1;ord.push(u);E.forEach(e=>{[[e[0],e[1]],[e[1],e[0]]].forEach(([p,q])=>{if(p==u&&D[u]+cost(e)<D[q]){D[q]=D[u]+cost(e);pv[q]=u}})})}return{D,pv,ord}}
+const R=dij(),P=[];for(let v=9;v!==undefined;v=R.pv[v])P.unshift(v);
+const PT=P.map(i=>[X(N[i][0]),Y(N[i][1])]),SL=PT.slice(1).map((p,i)=>Math.hypot(p[0]-PT[i][0],p[1]-PT[i][1])),TL=SL.reduce((a,b)=>a+b);
+function along(d){let i=0;while(i<SL.length-1&&d>SL[i]){d-=SL[i];i++}const f=Math.min(1,d/SL[i]),a=PT[i],b=PT[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]>=a[0]]}
+const ln=(g,a,b,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(X(N[a][0]),Y(N[a][1]));g.lineTo(X(N[b][0]),Y(N[b][1]));g.stroke()};
+function map(g){g.fillStyle="#173a24";g.fillRect(0,0,720,300);g.strokeStyle="rgba(255,255,255,.1)";g.lineWidth=1;
+ for(let i=0;i<=20;i+=2){g.beginPath();g.moveTo(X(i),Y(0));g.lineTo(X(i),Y(12));g.stroke()}for(let j=0;j<=12;j+=2){g.beginPath();g.moveTo(X(0),Y(j));g.lineTo(X(20),Y(j));g.stroke()}
+ g.fillStyle="#2b6cb0";g.beginPath();g.ellipse(X(10),Y(6),3.2*34,2*21.5,0,0,7);g.fill();g.fillStyle="#555";g.fillRect(X(13),0,41,300);
+ g.save();g.translate(X(13)+26,190);g.rotate(-1.5708);tx(g,"main road · crowd",0,0,"#ddd",12);g.restore();tx(g,"lake",X(10)-14,Y(6)+4,"#fff",12)}
+function pt(g,i,c,l){const[x,y]=N[i];g.fillStyle=c;g.beginPath();g.arc(X(x),Y(y),8,0,7);g.fill();if(l)tx(g,l,X(x)-14,Y(y)-14,"#fff",12)}
+function cage(g,cl){const x=X(18),y=Y(10);g.strokeStyle="#cde";g.lineWidth=3;g.strokeRect(x-26,y-20,52,40);for(let b=x-13;b<x+26;b+=13){g.beginPath();g.moveTo(b,y-20);g.lineTo(b,y+20);g.stroke()}g.fillStyle="#cde";g.fillRect(x-28,y-20,5,40*cl);tx(g,"Cage C(18,10)",x-50,y-28,"#fff",12)}
+// ---- one canvas scene per panel ----
+const sc=[
+(g,t)=>{g.fillStyle="#87c9e8";g.fillRect(0,0,720,200);g.fillStyle="#3f8f4f";g.fillRect(0,200,720,100);em(g,"🌳",60,170,90);em(g,"🌳",660,160,80);em(g,"🧑‍🏫",200,215,80);em(g,"📖",270,238,34);
+ const x=Math.max(470,760-t*60);em(g,"🐅",x,225,84);if(t>5)em(g,"❓",x,160,30);tx(g,"கற்பனை நகைச்சுவை · Fictional comedy",20,28,"#123",15)},
+(g,t)=>{map(g);const f=Math.min(1,t/3);g.setLineDash([8,6]);g.strokeStyle="#ffd23f";g.lineWidth=3;g.beginPath();g.moveTo(X(2),Y(2));g.lineTo(X(2+16*f),Y(2+8*f));g.stroke();g.setLineDash([]);
+ if(t>3.5){g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.moveTo(X(2),Y(2));g.lineTo(X(18),Y(2));g.lineTo(X(18),Y(10));g.stroke();tx(g,"16",X(10),Y(2)+18);tx(g,"8",X(18)+8,Y(6))}
+ pt(g,0,"#f28c1b","T(2,2)");cage(g,0);if(t>5)tx(g,"d = √(16²+8²) ≈ 17.9",X(3),Y(8),"#ffd23f",16)},
+(g,t)=>{map(g);g.setLineDash([8,6]);g.strokeStyle="#ffd23f";g.lineWidth=2;g.beginPath();g.moveTo(X(2),Y(2));g.lineTo(X(18),Y(10));g.stroke();g.setLineDash([]);
+ const u=.34*Math.min(1,t/5);em(g,"🐅",X(2+16*u),Y(2+8*u)-8,40,1);cage(g,0);if(t>5)tx(g,"💦 Lake ahead: stop!",X(3),Y(9),"#ffee88",15);
+ if(Math.floor(t*2)%2)tx(g,"⚠ crowd",X(13)+2,Y(11),"#ff7777");tx(g,"Straight line ≠ walkable path",20,290)},
+(g,t)=>{map(g);const k=Math.floor(t/1.2),st=new Set(R.ord.slice(0,k));
+ E.forEach(e=>{const on=st.has(e[0])&&st.has(e[1]);ln(g,e[0],e[1],on?"#ffd23f":"#9aa",on?3:1.5);tx(g,cost(e).toFixed(1),(X(N[e[0]][0])+X(N[e[1]][0]))/2,(Y(N[e[0]][1])+Y(N[e[1]][1]))/2-5,"#cfe",11)});
+ if(t>12.6)for(let i=0;i<P.length-1;i++)ln(g,P[i],P[i+1],"#4cf08a",6);
+ N.forEach((n,i)=>{pt(g,i,st.has(i)?"#f28c1b":"#ccc");if(st.has(i))tx(g,R.D[i].toFixed(1),X(n[0])-10,Y(n[1])+22,"#fff",12)});tx(g,"Dijkstra: cheapest cost D(v) at each junction",20,290)},
+(g,t)=>{map(g);for(let i=0;i<P.length-1;i++)ln(g,P[i],P[i+1],"#4cf08a",5);const s=along(Math.min(1,t/10)*TL);em(g,"🐅",s[0],s[1]-10,38,s[2]);cage(g,Math.min(1,Math.max(0,(t-10.3)/1.2)));
+ tx(g,"South route J ≈ 27.2   (north J ≈ 45.9)",20,290,"#bfe");if(t>11.8){g.fillStyle="rgba(0,0,0,.65)";g.fillRect(0,100,720,100);tx(g,"GNANA-MATH",270,142,"#ffb347",26);tx(g,"கணிதம் வாழ்க்கைக்கு வழிகாட்டும்! · Mathematics is everywhere!",90,176,"#fff",16)}}];
+// ---- panel content: dialogue lines [speaker, Tamil, English] ----
+const S=[
+{t:"The tiger meets the Professor · புலியின் வருகை",e:"",L:[["N","இது ஒரு கற்பனை நகைச்சுவை அனிமேஷன்.","This is a fictional comedy animation."],["T","ஐயா! நீங்கதான் கணக்கில் புலியாமே?","Sir! Are you the “tiger” of mathematics?"],["P","அப்படித்தான் சொல்வாங்க! ஆனா நீங்கதான் உண்மையான புலி!","So they say! But you are the real tiger!"]],k:["Inspired by the Vandalur news, but entirely fictional","Never approach a real tiger: call 112"]},
+{t:"Where am I? Coordinates and distance · இடம் எங்கே?",e:String.raw`\[d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}=\sqrt{16^2+8^2}=\sqrt{320}\approx17.9\]`,L:[["T","நான் வண்டலூர்ல இருந்து தப்பிச்சு வந்துட்டேன். கூண்டுக்கு வழி தெரியல!","I escaped from Vandalur and cannot find my way back to the cage!"],["P","முதல்ல வரைபடம் போடுவோம். நீ T(2,2), கூண்டு C(18,10). நேர்கோட்டுத் தொலைவு √320, அதாவது 17.9 அலகு.","First, a map. You are at T(2,2), the cage at C(18,10). The straight-line distance is √320, about 17.9 units."]],k:["Coordinates give every place an address","The distance formula is exact, but only for a straight line"]},
+{t:"Why the formula alone is not enough · நேர்கோடு போதாது",e:String.raw`\[L_{\text{route}}\ \ge\ d,\qquad\text{and the shortest route need not be the safest}\]`,L:[["P","ஆனா இது காகம் பறக்கும் தூரம் மட்டும். நேர்கோட்டுல ஏரியும், கூட்டம் நிறைந்த சாலையும் இருக்கு!","But that is only the crow’s flight. The straight line crosses a lake and a crowded road!"],["T","அய்யோ! அப்போ எப்படிப் போறது?","Oh no! Then how do I go?"]],k:["Straight-line distance is a lower bound: a compass, not a road","Real routes must avoid water, roads and crowds"]},
+{t:"A better approach: weighted shortest path · சிறந்த வழி",e:String.raw`\[D(v)=\min_{u\to v}\bigl[D(u)+\ell_{uv}(1+\lambda r_{uv})\bigr],\quad D(T)=0,\ \lambda=2\]\[f(v)=g(v)+h(v),\qquad h(v)=\sqrt{(x_C-x_v)^2+(y_C-y_v)^2}\]`,L:[["P","வரைபடத்தை சந்திப்புகளும் பாதைகளுமா மாத்துவோம். ஒவ்வொரு பாதைக்கும் செலவு = நீளம் × (1 + 2 × ஆபத்து).","Turn the map into junctions and paths. Cost of a path = length × (1 + 2 × risk)."],["N","டிக்ஸ்ட்ரா முறை, ஒவ்வொரு சந்திப்புக்கும் இதுவரை கிடைத்த குறைந்த செலவைப் பதிவு செய்கிறது.","Dijkstra’s method records the cheapest cost found so far for every junction."]],k:["Risk r: 0 is a quiet forest, 1.5 a crowded road","The distance formula returns as the A* heuristic h(v): it never overestimates, so A* finds the same best route faster"]},
+{t:"The safest route and the cage · கூண்டுக்குள்",e:String.raw`\[J(\pi)=\sum_{e\in\pi}\ell_e(1+\lambda r_e):\qquad J_{\text{south}}\approx27.2<J_{\text{north}}\approx45.9\]`,L:[["P","வடக்கு வழி 20.4 அலகு, ஆனா சாலைல கூட்டம். தெற்கு வழி 20.9 அலகு, ஆனா அமைதியான கல்வெர்ட் வழி. செலவு குறைவு தெற்கு தான்!","The north route is 20.4 units but crosses the crowd. The south route is 20.9 units through a quiet culvert, and it has the lowest cost."],["P","ஆனா தனியா போகாதே! வனத்துறைக்குத் தெரிவி, அவங்க பாதுகாப்பா மீட்கட்டும்.","But do not go alone! Inform the Forest Department and let them rescue you safely."],["T","கணக்கில் நீங்கள் புலி… காட்டில் நான்தான் புலி!","In mathematics you are the tiger… in the forest, I am the tiger!"]],k:["The shortest in length (north) is not the best in cost (south)","Safety belongs inside the objective function"]}];
+const IC={N:"🎙",T:"🐅",P:"🧑‍🏫"};
+const cv=document.getElementById("cards"),ch=document.getElementById("ch");
+S.forEach((p,i)=>{const f=p.L[0];cv.insertAdjacentHTML("beforeend",`<section class="card"><h2>${i+1}. ${p.t}</h2><canvas width="720" height="300"></canvas><div class="sub" id="s${i}">${IC[f[0]]} <b>${f[1]}</b><br><i>${f[2]}</i></div>${p.e?`<div class="eq">${p.e}</div>`:""}<ul>${p.k.map(x=>`<li>${x}</li>`).join("")}</ul><button class="lis" data-i="${i}">🔊 Listen</button></section>`);
+ch.insertAdjacentHTML("beforeend",`<button data-i="${i}">${i+1} ${p.t.split(" ·")[0].split(":")[0]}</button>`)});
+const cards=[...document.querySelectorAll(".card")],chips=[...ch.children],cvs=[...document.querySelectorAll("canvas")];
+(function loop(ms){cvs.forEach((c,i)=>sc[i](c.getContext("2d"),(ms/1000)%16));requestAnimationFrame(loop)})(0);
+// ---- voice-over: Tamil or English, a different pitch for tiger, professor and narrator ----
+const sy=window.speechSynthesis,vs=document.getElementById("vs"),lg=document.getElementById("lg"),sp=document.getElementById("sp"),pg=document.getElementById("pg");let V=[],tok=0,tour=false;
+function voices(){try{const r=lg.value==="ta"?/^ta/i:/^en/i;V=sy.getVoices().filter(v=>r.test(v.lang));vs.innerHTML=V.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join("");const k=V.findIndex(v=>v.lang.replace("_","-")==="en-IN");if(k>=0&&lg.value==="en")vs.value=k}catch(e){}}
+try{sy.onvoiceschanged=voices}catch(e){}voices();lg.onchange=voices;
+function act(i){cards.forEach((c,j)=>c.classList.toggle("on",j==i));chips.forEach((c,j)=>c.classList.toggle("on",j==i));cards[i].scrollIntoView({behavior:"smooth",block:"center"});pg.textContent=`Panel ${i+1} of ${S.length}`}
+function say(i,j,done){const l=S[i].L[j];document.getElementById("s"+i).innerHTML=`${IC[l[0]]} <b>${l[1]}</b><br><i>${l[2]}</i>`;
+ try{let ta=lg.value==="ta"&&V.length>0,u=new SpeechSynthesisUtterance(ta?l[1]:l[2]);if(lg.value==="ta"&&!V.length)pg.textContent="No Tamil voice on this device: reading English";
+ const v=V[vs.value];if(v&&ta||v&&lg.value==="en"){u.voice=v;u.lang=v.lang}else u.lang=ta?"ta-IN":"en-IN";u.rate=+sp.value;u.pitch=l[0]==="T"?.55:l[0]==="P"?1:.85;const my=++tok;u.onend=()=>{if(my===tok)done()};sy.cancel();sy.speak(u)}catch(e){}}
+function play(i,j=0){act(i);if(j>=S[i].L.length){if(tour&&i<S.length-1)play(i+1);else tour=false;return}say(i,j,()=>play(i,j+1))}
+document.getElementById("bp").onclick=()=>{tour=true;play(0)};
+document.getElementById("bz").onclick=()=>{try{sy.paused?sy.resume():sy.pause()}catch(e){}};
+document.getElementById("bs").onclick=()=>{tour=false;tok++;try{sy.cancel()}catch(e){}pg.textContent="Stopped"};
+document.querySelectorAll(".lis").forEach(b=>b.onclick=()=>{tour=false;play(+b.dataset.i)});
+chips.forEach(b=>b.onclick=()=>{tour=false;tok++;try{sy.cancel()}catch(e){}act(+b.dataset.i)});
+</script></body></html>

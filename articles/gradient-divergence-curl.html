@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="author" content="Vaitheeswaran Gnanaraj">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grad, Div, Curl: The Three Vector Operators | GNANA MATH</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#c9d1d9;--mu:#8b949e;--cy:#5bc0de;--rd:#ff6b6b;--yl:#f5e642;--gr:#7bd88f;--pu:#b28dff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,'Times New Roman',serif}
+.w{max-width:980px;margin:auto;padding:0 16px}
+header.h{padding:44px 0 26px;text-align:center;background:radial-gradient(ellipse at top,#1b2a41,var(--bg) 70%)}
+.by{font:600 15px system-ui;color:#fff;margin-bottom:14px}.by small{display:block;color:var(--mu);font-weight:400;font-size:12.5px;margin-top:2px}.by b{color:var(--yl)}
+.badge{display:inline-block;font:700 12px system-ui;letter-spacing:.14em;color:var(--yl);border:1px solid var(--yl);border-radius:99px;padding:4px 14px}
+h1{font:800 clamp(26px,5vw,44px)/1.2 system-ui;margin:16px 0 8px;color:#fff}h1 span{color:var(--yl)}
+.sub{color:var(--mu);max-width:680px;margin:0 auto;font-size:17px}
+.bar{position:sticky;top:0;z-index:9;background:#0d1117ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;font:14px system-ui}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:600 13px system-ui;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--yl);color:#111;border-color:var(--yl)}button:hover{border-color:var(--yl)}
+select{max-width:210px}#vnote{color:var(--rd);font-size:12px;flex-basis:100%}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.chip{border:2px solid;border-radius:10px;padding:8px 4px;text-align:center;font:700 13px system-ui;cursor:pointer;opacity:.55;transition:.3s}
+.chip.on,.chip:hover{opacity:1;box-shadow:0 0 14px currentColor}
+.b{color:var(--cy)}.g{color:var(--gr)}.pu{color:var(--pu)}.y{color:var(--yl)}
+section.a{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:22px 0;padding:20px;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:22px;scroll-margin-top:60px}
+section.a.sp{border-color:var(--yl);box-shadow:0 0 22px #f5e64233}
+canvas{width:100%;aspect-ratio:1;background:#0d1117;border-radius:12px;display:block}
+h2{font:800 24px system-ui;margin:0 0 4px;color:#fff}.tag{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.eq{background:#0d1117;border-left:3px solid var(--yl);border-radius:6px;padding:4px 10px;overflow-x:auto;margin:10px 0}
+ul{padding-left:20px;margin:8px 0}li{margin:3px 0}
+.l{margin-top:6px}
+table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui;margin:12px 0}
+th{background:#1f2937;color:var(--yl);text-align:left}th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#12171e}.cap{font:italic 13px system-ui;color:var(--mu)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 16px;margin:22px 0}
+footer{text-align:center;color:var(--mu);font:13px system-ui;padding:30px 0 50px}
+@media(max-width:760px){section.a{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}.tw{overflow-x:auto}}
+</style></head><body>
+<header class="h"><div class="w">
+<div class="by">By <b>Vaitheeswaran Gnanaraj</b><small>Retired Professor of Mathematics · Thiagarajar College of Engineering, Madurai</small></div>
+<span class="badge">GNANA-MATH · VECTOR CALCULUS SERIES</span>
+<h1>Grad, Div, <span>Curl</span></h1>
+<p class="sub">The three vector operators of engineering mathematics, explained panel by panel with live animations and an Indian-English voice-over: where a field climbs, where it spreads, and where it swirls.</p>
+</div></header>
+<div class="bar"><div class="w">
+<button class="p" id="tour">▶ Play full tour</button><button id="pz">⏸ Pause</button><button id="st">⏹ Stop</button>
+<select id="voice" aria-label="Voice"></select>
+<label>Speed <input type="range" id="rate" min=".7" max="1.3" step=".05" value=".95"></label>
+<span id="vnote"></span></div></div>
+<main class="w">
+<div class="chips" id="chips"></div>
+<div class="box"><h2 style="margin-top:14px">How to read this article</h2>
+<p>Vector calculus asks three local questions about a field. For a scalar field \(\phi\), which way does it rise fastest? For a vector field \(\mathbf F\), how much does it spread out, and how much does it rotate? The operator \(\nabla=\langle\partial_x,\partial_y,\partial_z\rangle\) answers all three: \(\nabla\phi\), \(\nabla\cdot\mathbf F\) and \(\nabla\times\mathbf F\). Orange marks what is being measured in each animation. Use <b>Listen</b> on any card, or play the full tour.</p></div>
+<div id="secs"></div>
+<div class="box"><h2 style="margin-top:14px">Comparison at a glance</h2>
+<div class="tw"><table><tr><th>Operator</th><th>Maps</th><th>Measures</th><th>Engineering use</th><th>Video example</th></tr>
+<tr><td>Gradient \(\nabla\phi\)</td><td>scalar → vector</td><td>Steepest rise</td><td>Heat flux \(\mathbf q=-k\nabla T\); \(\mathbf E=-\nabla V\)</td><td>\(\nabla(x^2+y^2+z^2)=\langle2x,2y,2z\rangle\)</td></tr>
+<tr><td>Divergence \(\nabla\cdot\mathbf F\)</td><td>vector → scalar</td><td>Sources and sinks</td><td>Continuity equation; Gauss's law</td><td>\(\nabla\cdot\langle x,y,z\rangle=3\)</td></tr>
+<tr><td>Curl \(\nabla\times\mathbf F\)</td><td>vector → vector</td><td>Local rotation</td><td>Vorticity; Faraday's and Ampère's laws</td><td>\(\nabla\times\langle-y,x,0\rangle=\langle0,0,2\rangle\)</td></tr>
+<tr><td>Laplacian \(\nabla^2\phi\)</td><td>scalar → scalar</td><td>Net curvature</td><td>Heat, wave and Poisson equations</td><td>\(\nabla^2(x^2+y^2+z^2)=6\)</td></tr></table></div>
+<p class="cap">Table 1. The three operators and the Laplacian, with the examples used in the video.</p></div>
+<div class="box"><h2 style="margin-top:14px">Closing thought</h2>
+<p>Each operator is a limit of a simple physical count: change per unit length, outflow per unit volume, circulation per unit area. That is why the same three symbols describe heat, fluids and electromagnetism. Their integral partners, the divergence theorem and Stokes' theorem, turn these local statements into global ones.</p></div>
+</main>
+<footer>GNANA MATH · Engineering Mathematics Simplified · by Vaitheeswaran Gnanaraj</footer>
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const W=400,M=24,S=W-2*M,X=u=>M+u*S,Y=v=>W-M-v*S,OR='#ff6b3d',TL='#7fd1c1',YL='#f5e642',GY='#c9d1d9',TAU=.5;
+function frame(g){g.clearRect(0,0,W,W);g.strokeStyle='#8b949e';g.lineWidth=1.2;g.strokeRect(M,M,S,S)}
+function txt(g,s,x,y,c='#c9d1d9'){g.fillStyle=c;g.font='600 12.5px system-ui,sans-serif';g.textAlign='left';g.fillText(s,x,y)}
+function ln(g,x1,y1,x2,y2,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(X(x1),Y(y1));g.lineTo(X(x2),Y(y2));g.stroke()}
+/* orthographic 3-D projection: rotate about the z-axis by a, then tilt the camera; d<0 means "towards the viewer" */
+function pj(p,a,k=.28){const c=Math.cos(a),s=Math.sin(a),x=p[0]*c-p[1]*s,y=p[0]*s+p[1]*c,z=p[2];
+ return{x:.5+k*x,y:.5+k*(z*Math.cos(TAU)+y*Math.sin(TAU)),d:y*Math.cos(TAU)-z*Math.sin(TAU)}}
+/* arrow between two projected points */
+function ar(g,a,b,c,w=1.5,al=1){g.globalAlpha=al;g.strokeStyle=g.fillStyle=c;g.lineWidth=w;const x1=X(a.x),y1=Y(a.y),x2=X(b.x),y2=Y(b.y),an=Math.atan2(y2-y1,x2-x1),h=3+w*1.5;
+ g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(an-.45),y2-h*Math.sin(an-.45));g.lineTo(x2-h*Math.cos(an+.45),y2-h*Math.sin(an+.45));g.fill();g.globalAlpha=1}
+const sc=(p,k)=>p.map(v=>v*k),f2=v=>v.toFixed(2),f3=v=>v.toFixed(3);
+/* evenly spread points on the unit sphere (Fibonacci spiral) */
+const FIB=n=>Array.from({length:n},(_,i)=>{const z=1-2*(i+.5)/n,r=Math.sqrt(1-z*z),th=i*2.39996;return[r*Math.cos(th),r*Math.sin(th),z]});
+const F36=FIB(36),F28=FIB(28),r2=rng(4),CL=Array.from({length:70},()=>[2*r2()-1,2*r2()-1,2*r2()-1]);
+const r3=rng(9),DK=Array.from({length:80},()=>{const r=1.15*Math.sqrt(r3()),a=6.2832*r3();return[r*Math.cos(a),r*Math.sin(a),(r3()-.5)*.8]});
+function sphere(g,rad){const cx=X(.5),cy=Y(.5),gr=g.createRadialGradient(cx-rad*.3,cy-rad*.3,rad*.1,cx,cy,rad);gr.addColorStop(0,'#7fd1c1');gr.addColorStop(1,'#0f3d3a');
+ g.fillStyle=gr;g.beginPath();g.arc(cx,cy,rad,0,7);g.fill()}
+
+/* ---------- four animations ---------- */
+const D=[
+/* 1. gradient of phi = x^2+y^2+z^2: radial arrows, a moving point P, and the directional derivative */
+(g,t)=>{frame(g);const a=.45*t,sp=F36.map(p=>({q:pj(p,a),e:pj(sc(p,1.4),a)})),rad=.28*S;
+ sp.filter(o=>o.q.d>=0).forEach(o=>ar(g,o.q,o.e,OR,1.2,.3));sphere(g,rad);
+ [.4,.7].forEach(r=>{g.strokeStyle='rgba(200,255,245,.35)';g.beginPath();g.arc(X(.5),Y(.5),rad*r,0,7);g.stroke()});
+ sp.filter(o=>o.q.d<0).forEach(o=>ar(g,o.q,o.e,OR,1.4,.85));
+ const az=.8*t,lat=.5*Math.sin(.4*t),P=[Math.cos(lat)*Math.cos(az),Math.cos(lat)*Math.sin(az),Math.sin(lat)],T=[-Math.sin(az),Math.cos(az),0],th=1.2*t,
+ u=P.map((v,i)=>Math.cos(th)*v+Math.sin(th)*T[i]),p0=pj(P,a);
+ ar(g,p0,pj(sc(P,1.7),a),OR,3);ar(g,p0,pj(P.map((v,i)=>v+.55*u[i]),a),'#fff',2.2);
+ txt(g,`P = (${f2(P[0])}, ${f2(P[1])}, ${f2(P[2])})   φ(P) = 1.00`,M+4,338);
+ txt(g,`∇φ = 2P = (${f2(2*P[0])}, ${f2(2*P[1])}, ${f2(2*P[2])})   |∇φ| = 2.00`,M+4,354,OR);
+ txt(g,`D_u φ = ∇φ·u = 2cosθ = ${f2(2*Math.cos(th))}`,M+4,370,YL)},
+/* 2. divergence of F = <x,y,z>: a moving, breathing box always gives net flux / volume = 3 */
+(g,t)=>{frame(g);const a=.3*t+.6;CL.forEach(p=>ar(g,pj(p,a),pj(sc(p,1.25),a),GY,1,.5));
+ const c=[.55*Math.cos(.9*t),.5*Math.sin(.9*t),.3*Math.sin(.5*t)],s=.32+.12*Math.sin(1.1*t),h=s/2,cn=[];
+ for(let i=0;i<8;i++)cn.push(pj([c[0]+(i&1?h:-h),c[1]+(i&2?h:-h),c[2]+(i&4?h:-h)],a));
+ [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>ln(g,cn[i].x,cn[i].y,cn[j].x,cn[j].y,OR,2.4));
+ const fo=c.reduce((q,v)=>q+(v+h)*s*s,0),fi=c.reduce((q,v)=>q+(v-h)*s*s,0),V=s**3;
+ txt(g,`Φ_out = ${f3(fo)}     Φ_in = ${f3(fi)}`,M+4,354);
+ txt(g,`(Φ_out − Φ_in)/V = ${f3(fo-fi)} / ${f3(V)} = ${f3((fo-fi)/V)}`,M+4,370,OR)},
+/* 3. curl of F = <-y,x,0>: paddle wheels spin at half the curl; loop circulation / area = 2 */
+(g,t)=>{frame(g);const a=.5;[.4,.8,1.2].forEach(r=>{g.strokeStyle='rgba(139,148,158,.3)';g.lineWidth=1;g.beginPath();for(let i=0;i<=48;i++){const q=pj([r*Math.cos(i/48*6.2832),r*Math.sin(i/48*6.2832),0],a);i?g.lineTo(X(q.x),Y(q.y)):g.moveTo(X(q.x),Y(q.y))}g.stroke()});
+ DK.forEach(p=>ar(g,pj(p,a),pj([p[0]-.28*p[1],p[1]+.28*p[0],p[2]],a),GY,1,.6));
+ const rho=.4+.25*Math.sin(.8*t);g.strokeStyle=TL;g.lineWidth=2.2;g.beginPath();for(let i=0;i<=48;i++){const q=pj([rho*Math.cos(i/48*6.2832),rho*Math.sin(i/48*6.2832),0],a);i?g.lineTo(X(q.x),Y(q.y)):g.moveTo(X(q.x),Y(q.y))}g.stroke();
+ [[.7,.2],[-.5,.6],[-.4,-.7]].forEach(c=>{for(let k=0;k<4;k++){const an=t+k*Math.PI/2;ar(g,pj([c[0],c[1],0],a),pj([c[0]+.2*Math.cos(an),c[1]+.2*Math.sin(an),0],a),YL,3,1)}});
+ const circ=2*Math.PI*rho*rho,A=Math.PI*rho*rho;
+ txt(g,'ω₁ = ω₂ = ω₃ = 1.00   (half of curl)',M+4,338,YL);
+ txt(g,`∮F·dr = ${f3(circ)}    A = ${f3(A)}`,M+4,354);txt(g,`(1/A)∮F·dr = ${f3(circ/A)}`,M+4,370,OR)},
+/* 4. Laplacian and the divergence theorem: flux of grad(phi) through a growing sphere equals the volume integral of 6 */
+(g,t)=>{frame(g);const R=.4+.3*(1+Math.sin(.7*t)),a=.4*t,rad=.28*S*R,cx=X(.5),cy=Y(.5),sp=F28.map(p=>({q:pj(sc(p,R),a),e:pj(sc(p,1.4*R),a)}));
+ sp.filter(o=>o.q.d>=0).forEach(o=>ar(g,o.q,o.e,OR,1.1,.3));
+ const gr=g.createRadialGradient(cx,cy,0,cx,cy,rad);gr.addColorStop(0,'rgba(255,107,61,.55)');gr.addColorStop(1,'rgba(127,209,193,.45)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,rad,0,7);g.fill();
+ g.strokeStyle=TL;g.lineWidth=2;g.stroke();sp.filter(o=>o.q.d<0).forEach(o=>ar(g,o.q,o.e,OR,1.4,.9));
+ const fl=2*R*4*Math.PI*R*R,vo=6*(4/3)*Math.PI*R**3;
+ txt(g,`R = ${f2(R)}    ∇²φ = 6 everywhere`,M+4,338);txt(g,`∮∇φ·dS = 2R·4πR² = ${f2(fl)}`,M+4,354,OR);txt(g,`∭∇²φ dV = 6·(4/3)πR³ = ${f2(vo)}`,M+4,370,YL)}];
+
+/* ---------- article content ---------- */
+const A=[
+{n:'Gradient',c:'y',tag:'Scalar field → vector field',eq:String.raw`\[\nabla\phi=\Big\langle\frac{\partial\phi}{\partial x},\frac{\partial\phi}{\partial y},\frac{\partial\phi}{\partial z}\Big\rangle\]\[\phi=x^2+y^2+z^2\ \Rightarrow\ \nabla\phi=\langle 2x,2y,2z\rangle,\quad|\nabla\phi|=2r\]\[D_{\mathbf u}\phi=\nabla\phi\cdot\mathbf u=|\nabla\phi|\cos\theta\]`,
+say:'The gradient takes a scalar field, such as temperature or potential, and returns a vector. For phi equal to x squared plus y squared plus z squared, the gradient is two x, two y, two z. The orange arrows point radially outward, in the direction of steepest increase, and they are perpendicular to every level surface. Their length, two r, tells us how fast phi changes. The rate of change in any other direction u is the dot product of the gradient with u, which is largest when u lines up with the gradient.',
+pts:['Points in the direction of steepest ascent.','Always perpendicular to the level surfaces \\(\\phi=\\text{const}\\).','Its magnitude is the maximum directional derivative.']},
+{n:'Divergence',c:'y',tag:'Vector field → scalar field',eq:String.raw`\[\nabla\cdot\mathbf F=\frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z}=\lim_{V\to0}\frac1V\oint_{S}\mathbf F\cdot d\mathbf S\]\[\mathbf F=\langle x,y,z\rangle\ \Rightarrow\ \nabla\cdot\mathbf F=1+1+1=3\]`,
+say:'Divergence measures how much a vector field spreads out from a point. Take the field F equal to x, y, z, which points away from the origin everywhere. Imagine a small box. Count the flux leaving through its faces, subtract the flux entering, and divide by the volume. Wherever the box sits, and however small it becomes, the answer is exactly three, because the partial derivatives of x, y and z are each one. A positive divergence marks a source, and a negative divergence marks a sink.',
+pts:['Net outflow per unit volume at a point.','\\(\\nabla\\cdot\\mathbf F=0\\) means incompressible or source-free flow.','Appears in the continuity equation and in Gauss\'s law.']},
+{n:'Curl',c:'y',tag:'Vector field → vector field',eq:String.raw`\[\nabla\times\mathbf F=\Big\langle\frac{\partial F_z}{\partial y}-\frac{\partial F_y}{\partial z},\ \frac{\partial F_x}{\partial z}-\frac{\partial F_z}{\partial x},\ \frac{\partial F_y}{\partial x}-\frac{\partial F_x}{\partial y}\Big\rangle\]\[\mathbf F=\langle -y,x,0\rangle\ \Rightarrow\ \nabla\times\mathbf F=\langle 0,0,2\rangle,\qquad(\nabla\times\mathbf F)\cdot\hat n=\lim_{A\to0}\frac1A\oint\mathbf F\cdot d\mathbf r\]`,
+say:'Curl measures the local rotation of a field. Consider F equal to minus y, x, zero, a steady swirl about the z axis. Paddle wheels placed anywhere in this flow spin at the same rate, omega equal to one. The curl is the vector zero, zero, two, pointing along the axis of rotation, so the paddle spins at half the curl. Equivalently, the circulation around a small loop, divided by its area, gives the component of curl normal to the loop, here two.',
+pts:['Direction of curl is the axis of rotation (right-hand rule).','Angular velocity of a rigid swirl is half the curl.','\\(\\nabla\\times\\mathbf F=\\mathbf 0\\) means the field is irrotational.']},
+{n:'Putting Them Together',c:'g',tag:'Laplacian · Divergence theorem',eq:String.raw`\[\nabla^2\phi=\nabla\cdot(\nabla\phi)=2+2+2=6\]\[\oint_{S}\nabla\phi\cdot d\mathbf S=\iiint_{V}\nabla^2\phi\,dV\quad\Big(8\pi R^3=6\cdot\tfrac43\pi R^3\Big)\]\[\nabla\times(\nabla\phi)=\mathbf 0,\qquad\nabla\cdot(\nabla\times\mathbf F)=0\]`,
+say:'These three operators are linked. The divergence of the gradient is the Laplacian, which for our phi is the constant six. The divergence theorem then says that the flux of the gradient through a sphere equals the integral of six over its volume. Watch the two numbers grow together as the sphere expands. Two identities complete the picture: the curl of a gradient is always zero, and the divergence of a curl is always zero.',
+pts:['Laplacian \\(\\nabla^2\\) drives the heat, wave and Poisson equations.','Divergence theorem converts a surface integral to a volume integral.','Conservative fields have no swirl; swirling fields have no sources.']}];
+const INTRO='Namaste, and welcome to GNANA MATH. This article by Vaitheeswaran Gnanaraj explains three operators every engineer meets: the gradient, the divergence and the curl.';
+const OUTRO='The gradient points uphill, the divergence counts sources, and the curl measures swirl. Together they form the language of vector calculus. Thank you for listening.';
+
+/* ---------- page build, animation loop, voice-over ---------- */
+const vis=[],st=[],cx=[];
+$('#chips').innerHTML=A.map((a,i)=>`<div class="chip ${a.c}" data-i="${i}">${a.n.replace('Putting Them Together','Together')}</div>`).join('');
+$('#secs').innerHTML=A.map((a,i)=>`<section class="a" id="s${i}"><canvas id="c${i}" width="800" height="800"></canvas><div>
+<span class="tag ${a.c}">${i+1} / 4 · ${a.tag}</span><h2>${a.n}</h2><div class="eq">${a.eq}</div><p>${a.say}</p>
+<ul>${a.pts.map(p=>`<li>${p}</li>`).join('')}</ul><button class="l" data-l="${i}">🔊 Listen</button></div></section>`).join('');
+A.forEach((_,i)=>{const c=$('#c'+i),g=c.getContext('2d');g.scale(2,2);cx[i]=g;vis[i]=false;
+ new IntersectionObserver(e=>{vis[i]=e[0].isIntersecting;if(vis[i]&&!st[i])st[i]=performance.now()},{threshold:.2}).observe(c)});
+(function loop(now){A.forEach((_,i)=>{if(vis[i])D[i](cx[i],(now-st[i])/1000)});requestAnimationFrame(loop)})(0);
+const syn=window.speechSynthesis;let vs=[],tok=0,mode=0;
+function loadV(){vs=syn.getVoices();const s=$('#voice');s.innerHTML='';
+ const en=vs.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(b.lang.replace('_','-')=='en-IN')-(a.lang.replace('_','-')=='en-IN'));
+ en.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ $('#vnote').textContent=en.some(v=>v.lang.replace('_','-')=='en-IN')?'':'No Indian-English voice found on this device, so the nearest English voice is used. Add "English (India)" under your system speech settings for the best result.'}
+if(syn){loadV();syn.onvoiceschanged=loadV}else $('#vnote').textContent='Voice-over is not supported in this browser.';
+function say(text,done){syn.cancel();const my=++tok,ps=text.match(/[^.?!]+[.?!]+/g)||[text];let i=0;
+ (function nx(){if(my!==tok)return;if(i>=ps.length){done&&done();return}
+  const u=new SpeechSynthesisUtterance(ps[i++].trim()),v=vs.find(v=>v.name==$('#voice').value);
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.rate=+$('#rate').value;u.onend=nx;u.onerror=nx;syn.speak(u)})()}
+function mark(i){document.querySelectorAll('.a').forEach((e,j)=>e.classList.toggle('sp',j==i));document.querySelectorAll('.chip').forEach((e,j)=>e.classList.toggle('on',j==i))}
+function halt(){tok++;mode=0;syn.cancel();mark(-1)}
+function play(i){if(i>=A.length){say(OUTRO,()=>halt());return}mark(i);$('#s'+i).scrollIntoView({behavior:'smooth',block:'start'});say(A[i].say,()=>mode&&play(i+1))}
+$('#tour').onclick=()=>{halt();mode=1;window.scrollTo({top:0,behavior:'smooth'});say(INTRO,()=>mode&&play(0))};
+$('#st').onclick=halt;$('#pz').onclick=function(){if(syn.paused){syn.resume();this.textContent='⏸ Pause'}else{syn.pause();this.textContent='▶ Resume'}};
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),c=e.target.closest('.chip');
+ if(l){halt();const i=+l.dataset.l;mark(i);say(A[i].say,()=>mark(-1))}
+ if(c)$('#s'+c.dataset.i).scrollIntoView({behavior:'smooth'})});
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight Machine-Learning Algorithms in Under a Minute | GNANA MATH</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#c9d1d9;--mu:#8b949e;--cy:#5bc0de;--rd:#ff6b6b;--yl:#f5e642;--gr:#7bd88f;--pu:#b28dff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,'Times New Roman',serif}
+.w{max-width:980px;margin:auto;padding:0 16px}
+header.h{padding:44px 0 26px;text-align:center;background:radial-gradient(ellipse at top,#1b2a41,var(--bg) 70%)}
+.badge{display:inline-block;font:700 12px system-ui;letter-spacing:.14em;color:var(--yl);border:1px solid var(--yl);border-radius:99px;padding:4px 14px}
+h1{font:800 clamp(26px,5vw,44px)/1.2 system-ui;margin:16px 0 8px;color:#fff}h1 span{color:var(--yl)}
+.sub{color:var(--mu);max-width:680px;margin:0 auto;font-size:17px}
+.bar{position:sticky;top:0;z-index:9;background:#0d1117ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;font:14px system-ui}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:600 13px system-ui;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--yl);color:#111;border-color:var(--yl)}button:hover{border-color:var(--yl)}
+select{max-width:210px}#vnote{color:var(--rd);font-size:12px;flex-basis:100%}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.chip{border:2px solid;border-radius:10px;padding:8px 4px;text-align:center;font:700 13px system-ui;cursor:pointer;opacity:.55;transition:.3s}
+.chip.on,.chip:hover{opacity:1;box-shadow:0 0 14px currentColor}
+.b{color:var(--cy)}.g{color:var(--gr)}.pu{color:var(--pu)}.y{color:var(--yl)}
+section.a{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:22px 0;padding:20px;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:22px;scroll-margin-top:60px}
+section.a.sp{border-color:var(--yl);box-shadow:0 0 22px #f5e64233}
+canvas{width:100%;aspect-ratio:1;background:#0d1117;border-radius:12px;display:block}
+h2{font:800 24px system-ui;margin:0 0 4px;color:#fff}.tag{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.eq{background:#0d1117;border-left:3px solid var(--yl);border-radius:6px;padding:4px 10px;overflow-x:auto;margin:10px 0}
+ul{padding-left:20px;margin:8px 0}li{margin:3px 0}
+.l{margin-top:6px}
+table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui;margin:12px 0}
+th{background:#1f2937;color:var(--yl);text-align:left}th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#12171e}.cap{font:italic 13px system-ui;color:var(--mu)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 16px;margin:22px 0}
+footer{text-align:center;color:var(--mu);font:13px system-ui;padding:30px 0 50px}
+@media(max-width:760px){section.a{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}.tw{overflow-x:auto}}
+</style></head><body>
+<header class="h"><div class="w">
+<span class="badge">GNANA-MATH · MACHINE LEARNING SERIES</span>
+<h1>Eight Algorithms in <span>Under a Minute</span></h1>
+<p class="sub">From a straight line to a neural network: the mathematics and the geometry behind the eight workhorses of machine learning, explained panel by panel with live animations and an Indian-English voice-over.</p>
+</div></header>
+<div class="bar"><div class="w">
+<button class="p" id="tour">▶ Play full tour</button><button id="pz">⏸ Pause</button><button id="st">⏹ Stop</button>
+<select id="voice" aria-label="Voice"></select>
+<label>Speed <input type="range" id="rate" min=".7" max="1.3" step=".05" value=".95"></label>
+<span id="vnote"></span></div></div>
+<main class="w">
+<div class="chips" id="chips"></div>
+<div class="box"><h2 style="margin-top:14px">How to read this article</h2>
+<p>Every machine-learning model is a function \(\hat y=f(x;\theta)\) whose parameters \(\theta\) are tuned to reduce a loss on data. The video shows eight such functions in turn. Cyan and red dots are the two classes, yellow marks what the algorithm is doing at that moment, and the equation above each panel is its core idea. Use <b>Listen</b> on any card, or play the full tour.</p></div>
+<div id="secs"></div>
+<div class="box"><h2 style="margin-top:14px">Comparison at a glance</h2>
+<div class="tw"><table><tr><th>Algorithm</th><th>Learning type</th><th>Output</th><th>Strength</th><th>Caution</th></tr>
+<tr><td>Linear regression</td><td>Supervised</td><td>Number</td><td>Closed form, interpretable</td><td>Only linear trends</td></tr>
+<tr><td>Logistic regression</td><td>Supervised</td><td>Probability</td><td>Calibrated, fast</td><td>Linear boundary</td></tr>
+<tr><td>Decision tree</td><td>Supervised</td><td>Class / number</td><td>Readable rules</td><td>Overfits, unstable</td></tr>
+<tr><td>Random forest</td><td>Supervised (bagging)</td><td>Class / number</td><td>Low variance, robust</td><td>Less interpretable</td></tr>
+<tr><td>Gradient boosting</td><td>Supervised (boosting)</td><td>Class / number</td><td>Often most accurate on tables</td><td>Needs tuning; can overfit</td></tr>
+<tr><td>k-nearest neighbours</td><td>Supervised (lazy)</td><td>Class / number</td><td>No training</td><td>Slow on big data; scale features</td></tr>
+<tr><td>k-means</td><td>Unsupervised</td><td>Cluster labels</td><td>Simple and fast</td><td>Choose k; local minima</td></tr>
+<tr><td>Neural network</td><td>Supervised / any</td><td>Anything</td><td>Learns features automatically</td><td>Data and compute hungry</td></tr></table></div>
+<p class="cap">Table 1. Summary of the eight algorithms shown in the video.</p></div>
+<div class="box"><h2 style="margin-top:14px">Closing thought</h2>
+<p>Notice the thread running through all eight: each one defines a hypothesis, measures an error, and reduces it. Lines, probabilities, partitions, votes, residuals, distances, means and layered nonlinearities are different ways of writing the same story. Master the mathematics of the first panel, \(wx+b\), and you already own the building block of the last.</p></div>
+</main>
+<footer>GNANA MATH · Engineering Mathematics Simplified</footer>
+<script>
+/* ---------- helpers: seeded random numbers, canvas geometry, drawing primitives ---------- */
+const $=s=>document.querySelector(s);
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=r=>Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(6.2832*r());
+const W=400,M=24,S=W-2*M,X=u=>M+u*S,Y=v=>W-M-v*S,CY='#5bc0de',RD='#ff6b6b',YL='#f5e642',GR='#7bd88f',PU='#b28dff',cc=c=>c?RD:CY;
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sg=z=>1/(1+Math.exp(-z));
+function frame(g){g.clearRect(0,0,W,W);g.strokeStyle='#8b949e';g.lineWidth=1.2;g.strokeRect(M,M,S,S)}
+function dot(g,x,y,c,r=4.5,a=1){g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(X(x),Y(y),r,0,7);g.fill();g.globalAlpha=1}
+function ring(g,x,y,c,r=9){g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(X(x),Y(y),r,0,7);g.stroke()}
+function txt(g,s,x,y,c='#c9d1d9'){g.fillStyle=c;g.font='600 13px system-ui,sans-serif';g.textAlign='left';g.fillText(s,x,y)}
+function ln(g,x1,y1,x2,y2,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(X(x1),Y(y1));g.lineTo(X(x2),Y(y2));g.stroke()}
+function box(g,b,c){g.fillStyle=c;g.fillRect(X(b[0]),Y(b[3]),(b[1]-b[0])*S,(b[3]-b[2])*S)}
+const tint=v=>v>.5?`rgba(255,107,107,${(v-.5)*.8})`:`rgba(91,192,222,${(.5-v)*.8})`;
+
+/* ---------- datasets: noisy line, 1-D classes, two interleaved moons, three blobs ---------- */
+const r1=rng(11),RG=Array.from({length:40},()=>{const x=r1();return{x,y:cl(.15+.7*x+.09*gauss(r1),.04,.96)}});
+const LG=Array.from({length:40},(_,i)=>{const x=r1();return{x,c:x+.1*gauss(r1)>.5?1:0,j:.03*Math.sin(i*2.3)}});
+function moons(n,r){return Array.from({length:n},(_,i)=>{const c=i%2,a=Math.PI*r();let x=c?1-Math.cos(a):Math.cos(a),y=c?.45-Math.sin(a):Math.sin(a);x+=.13*gauss(r);y+=.13*gauss(r);return{x:(x+1.3)/3.6,y:(y+.85)/2.1,c,t:c}})}
+const PT=moons(60,rng(5));
+
+/* ---------- decision tree: greedy splits minimising squared error (equivalent to Gini for 0/1 targets) ---------- */
+function grow(P,d,fs,r){const n=P.length,m=P.reduce((s,p)=>s+p.t,0)/n;if(d==0||n<4)return{v:m};
+ let best=null,bs=1e9;const ks=fs?[fs[Math.floor(r()*fs.length)]]:['x','y'];
+ for(const k of ks){const v=P.map(p=>p[k]).sort((a,b)=>a-b);
+  for(let i=1;i<n;i++){const t=(v[i]+v[i-1])/2;let a=0,b=0,A=0,B=0;
+   for(const p of P){if(p[k]<t){a++;A+=p.t}else{b++;B+=p.t}}
+   if(a<2||b<2)continue;const s=-(A*A/a+B*B/b);if(s<bs){bs=s;best={k,t}}}}
+ if(!best)return{v:m};
+ return{k:best.k,t:best.t,v:m,l:grow(P.filter(p=>p[best.k]<best.t),d-1,fs,r),r:grow(P.filter(p=>p[best.k]>=best.t),d-1,fs,r)}}
+const pr=(n,x,y)=>n.k?((n.k=='x'?x:y)<n.t?pr(n.l,x,y):pr(n.r,x,y)):n.v;
+const TR=grow(PT,3,null,null);let NS=0;
+(function(q){while(q.length){const n=q.shift();if(n.k){n.i=NS++;q.push(n.l,n.r)}}})([TR]);
+function dTree(n,b,s,g){if(n.k&&n.i<s){const x=n.k=='x';
+  dTree(n.l,x?[b[0],n.t,b[2],b[3]]:[b[0],b[1],b[2],n.t],s,g);dTree(n.r,x?[n.t,b[1],b[2],b[3]]:[b[0],b[1],n.t,b[3]],s,g);
+  x?ln(g,n.t,b[2],n.t,b[3],YL,2.5):ln(g,b[0],n.t,b[1],n.t,YL,2.5)}else box(g,b,tint(n.v))}
+
+/* ---------- random forest: 25 bootstrap trees, running vote share on a 24x24 grid ---------- */
+const G=24,rf=rng(21),gc=[];for(let j=0;j<G;j++)for(let i=0;i<G;i++)gc.push([(i+.5)/G,(j+.5)/G]);
+const CUM=[];{const v=new Float32Array(G*G);for(let k=0;k<25;k++){const bt=PT.map(()=>PT[Math.floor(rf()*PT.length)]),T=grow(bt,3,['x','y'],rf);
+ gc.forEach((p,i)=>v[i]+=pr(T,p[0],p[1])>.5?1:0);CUM.push(Float32Array.from(v,x=>x/(k+1)))}}
+function cells(g,vals){const s=S/G;gc.forEach((p,i)=>{g.fillStyle=tint(vals[i]);g.fillRect(X(p[0])-s/2,Y(p[1])-s/2,s+.5,s+.5)})}
+
+/* ---------- gradient boosting: depth-2 trees fitted to residuals, learning rate eta = 0.3 ---------- */
+const BF=[],BM=[];{const eta=.3,F=new Float32Array(60).fill(0),Fg=new Float32Array(G*G);const yy=PT.map(p=>p.c?1:-1),Ft=new Float32Array(PT.length);
+ for(let m=0;m<60;m++){const T=grow(PT.map((p,i)=>({x:p.x,y:p.y,t:yy[i]-Ft[i]})),2,null,null);
+  PT.forEach((p,i)=>Ft[i]+=eta*pr(T,p.x,p.y));gc.forEach((p,i)=>Fg[i]+=eta*pr(T,p[0],p[1]));
+  BF.push(Float32Array.from(Fg));BM.push(PT.map((p,i)=>(Ft[i]>0?1:0)!=p.c))}}
+
+/* ---------- k-means: Lloyd iterations precomputed ---------- */
+const rk=rng(3),KP=[];[[.25,.75],[.75,.7],[.5,.22]].forEach(c=>{for(let i=0;i<16;i++)KP.push({x:c[0]+.07*gauss(rk),y:c[1]+.07*gauss(rk)})});
+const KS=[[[.3,.45],[.62,.5],[.45,.62]]],KA=[],KJ=[];
+for(let it=0;it<8;it++){const C=KS[it],a=KP.map(p=>{let b=0,d=9;C.forEach((c,j)=>{const e=(p.x-c[0])**2+(p.y-c[1])**2;if(e<d){d=e;b=j}});return b});
+ KA.push(a);KJ.push(KP.reduce((s,p,i)=>s+(p.x-C[a[i]][0])**2+(p.y-C[a[i]][1])**2,0));
+ KS.push(C.map((c,j)=>{const q=KP.filter((_,i)=>a[i]==j);return q.length?[q.reduce((s,p)=>s+p.x,0)/q.length,q.reduce((s,p)=>s+p.y,0)/q.length]:c}))}
+
+/* ---------- linear and logistic regression: gradient-descent trajectories ---------- */
+const LT=[[-.4,.75]];{let w=-.4,b=.75;for(let i=0;i<150;i++){let gw=0,gb=0;RG.forEach(p=>{const e=w*p.x+b-p.y;gw+=2*e*p.x/40;gb+=2*e/40});w-=.7*gw;b-=.7*gb;LT.push([w,b])}}
+const GT=[[0,0]];{let w=0,b=0;for(let i=0;i<150;i++){let gw=0,gb=0;LG.forEach(p=>{const e=sg(w*(p.x-.5)+b)-p.c;gw+=e*(p.x-.5)/40;gb+=e/40});w-=3*gw;b-=3*gb;GT.push([w,b])}}
+
+/* ---------- the eight animations; each receives (canvas context, seconds) ---------- */
+const D=[
+(g,t)=>{const k=Math.min(150,Math.floor(t%14*14)),[w,b]=LT[k];frame(g);g.save();g.beginPath();g.rect(M,M,S,S);g.clip();
+ let J=0;RG.forEach(p=>{const e=w*p.x+b;J+=(e-p.y)**2/40;ln(g,p.x,p.y,p.x,e,'rgba(255,107,107,.7)',1.2)});RG.forEach(p=>dot(g,p.x,p.y,CY));
+ ln(g,0,b,1,w+b,YL,3);g.restore();txt(g,`step ${k}   J = ${J.toFixed(4)}`,M,16)},
+(g,t)=>{const k=Math.min(150,Math.floor(t%14*14)),[w,b]=GT[k];frame(g);ln(g,0,.5,1,.5,'#30363d',1);
+ if(Math.abs(w)>.2)ln(g,cl(.5-b/w,0,1),0,cl(.5-b/w,0,1),1,'rgba(245,230,66,.3)',1);
+ g.strokeStyle=YL;g.lineWidth=3;g.beginPath();for(let i=0;i<=60;i++){const x=i/60,p=sg(w*(x-.5)+b);i?g.lineTo(X(x),Y(.06+.88*p)):g.moveTo(X(x),Y(.06+.88*p))}g.stroke();
+ let L=0;LG.forEach(p=>{dot(g,p.x,p.c?.94+p.j:.06-p.j,cc(p.c));const q=sg(w*(p.x-.5)+b);L-=(p.c?Math.log(q+1e-9):Math.log(1-q+1e-9))/40});
+ txt(g,`step ${k}   log-loss = ${L.toFixed(3)}`,M,16)},
+(g,t)=>{const s=Math.floor(t%12/1.3);frame(g);dTree(TR,[0,1,0,1],s,g);ln(g,0,0,0,0,YL,0);PT.forEach(p=>dot(g,p.x,p.y,cc(p.c)));txt(g,`splits shown: ${Math.min(s,NS)} of ${NS}`,M,16)},
+(g,t)=>{const k=Math.min(24,Math.floor(t%11*2.5));frame(g);cells(g,CUM[k]);PT.forEach(p=>dot(g,p.x,p.y,cc(p.c)));txt(g,`${k+1} trees voting`,M,16)},
+(g,t)=>{const m=Math.min(59,Math.floor(t%13*6));frame(g);cells(g,BF[m].map(v=>.5+cl(v,-1,1)*.5));
+ PT.forEach((p,i)=>{dot(g,p.x,p.y,cc(p.c));if(BM[m][i])ring(g,p.x,p.y,YL)});txt(g,`${m+1} trees · ${BM[m].filter(Boolean).length} mistakes`,M,16)},
+(g,t)=>{const q=[.5+.3*Math.cos(.8*t+1),.5+.25*Math.sin(1.3*t)],d=PT.map(p=>({p,d:Math.hypot(p.x-q[0],p.y-q[1])})).sort((a,b)=>a.d-b.d),nb=d.slice(0,5),v=nb.reduce((s,e)=>s+e.p.c,0);
+ frame(g);PT.forEach(p=>dot(g,p.x,p.y,cc(p.c),4,.35));nb.forEach(e=>{ln(g,q[0],q[1],e.p.x,e.p.y,YL,1.5);dot(g,e.p.x,e.p.y,cc(e.p.c),5.5)});
+ g.strokeStyle=YL;g.lineWidth=2;g.beginPath();g.arc(X(q[0]),Y(q[1]),nb[4].d*S,0,7);g.stroke();dot(g,q[0],q[1],cc(v>2),7);ring(g,q[0],q[1],'#fff',8);
+ txt(g,`k = 5 · votes ${5-v}:${v} → ${v>2?'red':'cyan'}`,M,16)},
+(g,t)=>{const T=2,L=KS.length-1,it=Math.min(7,Math.floor(t%(8*T+2)/T)),ph=t%(8*T+2)/T-it,e=cl((ph-.5)*2,0,1),C=KS[it],C2=KS[it+1],col=[PU,GR,CY];frame(g);
+ KP.forEach((p,i)=>{const a=KA[it][i],c=C[a];ln(g,p.x,p.y,c[0],c[1],'rgba(139,148,158,.25)',1)});KP.forEach((p,i)=>dot(g,p.x,p.y,col[KA[it][i]]));
+ C.forEach((c,j)=>{const x=c[0]+(C2[j][0]-c[0])*e,y=c[1]+(C2[j][1]-c[1])*e;ln(g,x-.025,y-.025,x+.025,y+.025,col[j],4);ln(g,x-.025,y+.025,x+.025,y-.025,col[j],4)});
+ txt(g,`iteration ${it+1}   J = ${KJ[it].toFixed(3)}   ${e<.01?'assign':'update'}`,M,16)},
+(g,t)=>{const N=[3,5,5,2],xs=[.1,.37,.64,.9],r=rng(8),P=N.map((n,l)=>Array.from({length:n},(_,i)=>[xs[l],(i+1)/(n+1)])),p=t%6/6*3.6;frame(g);
+ for(let l=0;l<3;l++){const s=cl(1-Math.abs(p-(l+.6))*1.3,0,1);P[l].forEach(a=>P[l+1].forEach(b=>{const w=r()-.5;ln(g,a[0],a[1],b[0],b[1],s>.05?`rgba(245,230,66,${.12+s*.8*Math.abs(w)*2})`:'rgba(139,148,158,.3)',.7+s*1.6*Math.abs(w))}))}
+ P.forEach((L,l)=>L.forEach(a=>{const f=cl(p-l+.5,0,1);g.beginPath();g.arc(X(a[0]),Y(a[1]),11,0,7);g.fillStyle=`rgba(245,230,66,${f*.55*(.5+r())})`;g.fill();g.strokeStyle=CY;g.lineWidth=2;g.stroke()}));
+ txt(g,'input → hidden → hidden → output',M,16)}];
+
+/* ---------- article content: title, family colour, equations, voice-over script, key points ---------- */
+const A=[
+{n:'Linear Regression',c:'b',tag:'Supervised · Regression',eq:String.raw`\[\hat y=wx+b,\qquad J(w,b)=\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2\]\[w^*=\frac{\operatorname{Cov}(x,y)}{\operatorname{Var}(x)},\quad b^*=\bar y-w^*\bar x\]`,
+say:'Let us begin with linear regression, the simplest algorithm of all. It fits a straight line to the data. The red segments are the residuals, the gaps between actual and predicted values. Training means choosing the slope and the intercept that make the mean squared residual as small as possible. Here, gradient descent walks downhill on that loss until the line settles.',
+pts:['Output is a continuous number.','The squared-error loss is convex, so there is one global minimum.','Assumes a linear trend and is sensitive to outliers.']},
+{n:'Logistic Regression',c:'b',tag:'Supervised · Classification',eq:String.raw`\[p=\sigma(z)=\frac{1}{1+e^{-z}},\quad z=wx+b\]\[L=-\frac1n\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]\]`,
+say:'Next is logistic regression, which is used for classification. The line\'s score is passed through the sigmoid function, which squeezes every real number into the interval zero to one, so that the output can be read as a probability. We predict class one when this probability crosses one half. Watch the S-shaped curve sharpen as the log loss comes down.',
+pts:['Despite the name, it classifies.','The decision boundary is where \\(wx+b=0\\), that is, \\(p=0.5\\).','Boundary is linear in the features.']},
+{n:'Decision Tree',c:'g',tag:'Supervised · Rule-based',eq:String.raw`\[G=1-\sum_k p_k^{2}\]\[\Delta G=G_{\text{parent}}-\frac{n_L}{n}G_L-\frac{n_R}{n}G_R\]`,
+say:'A decision tree asks a sequence of yes or no questions. At every step it chooses the split that makes the two child groups as pure as possible, and purity is measured by the Gini impurity. The yellow lines are the splits, drawn in the order the tree discovers them, and the shaded boxes show the class chosen in each region.',
+pts:['Gini is zero when a region contains one class only.','Splits are axis-parallel, so regions are rectangles.','A deep tree memorises noise, which motivates the next two methods.']},
+{n:'Random Forest',c:'g',tag:'Ensemble · Bagging',eq:String.raw`\[\hat y=\operatorname{mode}\{h_1(x),\dots,h_T(x)\}\]\[\operatorname{Var}\Big(\tfrac1T\sum h_t\Big)=\rho\sigma^2+\frac{1-\rho}{T}\sigma^2\]`,
+say:'A single tree can be unstable, so a random forest grows many trees. Each tree sees a different bootstrap sample of the data and a random choice of features. The final answer is the majority vote. Notice how the ragged boundary becomes smooth as more trees join, because averaging reduces variance.',
+pts:['Bootstrap sampling plus random features keeps the correlation \\(\\rho\\) low.','Variance falls as the number of trees \\(T\\) grows.','Strong default model with little tuning.']},
+{n:'Gradient Boosting',c:'g',tag:'Ensemble · Boosting',eq:String.raw`\[F_m(x)=F_{m-1}(x)+\eta\,h_m(x)\]\[r_{im}=-\frac{\partial L(y_i,F)}{\partial F}\Big|_{F=F_{m-1}}=y_i-F_{m-1}(x_i)\]`,
+say:'Gradient boosting also uses many trees, but in a sequence rather than in parallel. Each new small tree is trained on the mistakes of the ensemble so far, and its output is added with a small learning rate, eta. The yellow rings mark misclassified points. See how their number falls as trees are added.',
+pts:['Each tree fits the negative gradient of the loss, hence the name.','The learning rate \\(\\eta\\) trades speed against over-fitting.','Often the most accurate method for tabular data.']},
+{n:'k-Nearest Neighbours',c:'pu',tag:'Supervised · Instance-based',eq:String.raw`\[\hat y=\operatorname{mode}\{y_i:\ i\in N_k(x)\}\]\[d(x,x')=\sqrt{\sum_j (x_j-x'_j)^2}\]`,
+say:'The k nearest neighbours method does no training at all. To classify a new point, it measures the distance to every stored point, picks the k closest, and takes a majority vote among their labels. Follow the moving query point and watch the circle capture exactly the five nearest neighbours.',
+pts:['A lazy learner: all work happens at prediction time.','Small k gives a jagged boundary; large k oversmooths.','Features must be scaled, since distance is scale-dependent.']},
+{n:'k-Means Clustering',c:'pu',tag:'Unsupervised · Clustering',eq:String.raw`\[\mu_j=\frac{1}{|C_j|}\sum_{i\in C_j}x_i\]\[J=\sum_{j=1}^{k}\sum_{i\in C_j}\lVert x_i-\mu_j\rVert^2\]`,
+say:'K-means is our first unsupervised algorithm; there are no labels. It repeats two steps. First, assign each point to its nearest centroid. Second, move each centroid to the mean of its points. Each round can only reduce the total squared distance, J, so the clusters settle quickly.',
+pts:['Alternates assignment and update (Lloyd\'s algorithm).','J never increases, so it converges, though possibly to a local minimum.','The number of clusters k must be chosen in advance.']},
+{n:'Neural Network',c:'y',tag:'Deep learning · Universal approximator',eq:String.raw`\[a^{(l)}=\sigma\big(W^{(l)}a^{(l-1)}+b^{(l)}\big)\]\[\delta^{(l)}=\big(W^{(l+1)}\big)^{\!\top}\delta^{(l+1)}\odot\sigma'(z^{(l)}),\quad W\leftarrow W-\eta\frac{\partial L}{\partial W}\]`,
+say:'Finally, the neural network. Each layer multiplies its inputs by a weight matrix, adds a bias, and applies a nonlinear activation. Stacking such layers lets the network learn very complex curves. Training uses backpropagation, which applies the chain rule to find how the loss changes with every weight. Notice that the very first algorithm, w x plus b, is the building block inside every neuron.',
+pts:['Without the nonlinearity \\(\\sigma\\), stacked layers collapse into one linear map.','Backpropagation is the chain rule applied layer by layer.','Sufficiently wide networks can approximate any continuous function.']}];
+const INTRO='Namaste, and welcome to GNANA MATH. In this article we walk through eight machine learning algorithms, from a straight line to a neural network, and see the mathematics that drives each one.';
+const OUTRO='These eight ideas share one story: define a hypothesis, measure the error, and reduce it. Thank you for listening, and keep learning mathematics.';
+
+/* ---------- build the page: chips, cards, animation loop ---------- */
+const vis=[],st=[],cx=[];
+$('#chips').innerHTML=A.map((a,i)=>`<div class="chip ${a.c}" data-i="${i}">${a.n.replace('Neighbours','NN').replace(' Clustering','').replace('Regression','Reg.')}</div>`).join('');
+$('#secs').innerHTML=A.map((a,i)=>`<section class="a" id="s${i}"><canvas id="c${i}" width="800" height="800"></canvas><div>
+<span class="tag ${a.c}">${i+1} / 8 · ${a.tag}</span><h2>${a.n}</h2><div class="eq">${a.eq}</div><p>${a.say}</p>
+<ul>${a.pts.map(p=>`<li>${p}</li>`).join('')}</ul><button class="l" data-l="${i}">🔊 Listen</button></div></section>`).join('');
+A.forEach((_,i)=>{const c=$('#c'+i),g=c.getContext('2d');g.scale(2,2);cx[i]=g;vis[i]=false;
+ new IntersectionObserver(e=>{vis[i]=e[0].isIntersecting;if(vis[i]&&!st[i])st[i]=performance.now()},{threshold:.2}).observe(c)});
+(function loop(now){A.forEach((_,i)=>{if(vis[i])D[i](cx[i],(now-st[i])/1000)});requestAnimationFrame(loop)})(0);
+
+/* ---------- voice-over: Web Speech API, prefers an en-IN voice, speaks sentence by sentence ---------- */
+const syn=window.speechSynthesis;let vs=[],tok=0,mode=0;
+function loadV(){vs=syn.getVoices();const s=$('#voice');s.innerHTML='';
+ const en=vs.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(b.lang.replace('_','-')=='en-IN')-(a.lang.replace('_','-')=='en-IN'));
+ en.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ $('#vnote').textContent=en.some(v=>v.lang.replace('_','-')=='en-IN')?'':'No Indian-English voice found on this device, so the nearest English voice is used. Add "English (India)" under your system speech settings for the best result.'}
+if(syn){loadV();syn.onvoiceschanged=loadV}else $('#vnote').textContent='Voice-over is not supported in this browser.';
+function say(text,done){syn.cancel();const my=++tok,ps=text.match(/[^.?!]+[.?!]+/g)||[text];let i=0;
+ (function nx(){if(my!==tok)return;if(i>=ps.length){done&&done();return}
+  const u=new SpeechSynthesisUtterance(ps[i++].trim()),v=vs.find(v=>v.name==$('#voice').value);
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.rate=+$('#rate').value;u.onend=nx;u.onerror=nx;syn.speak(u)})()}
+function mark(i){document.querySelectorAll('.a').forEach((e,j)=>e.classList.toggle('sp',j==i));document.querySelectorAll('.chip').forEach((e,j)=>e.classList.toggle('on',j==i))}
+function halt(){tok++;mode=0;syn.cancel();mark(-1)}
+function play(i){if(i>=A.length){say(OUTRO,()=>halt());return}mark(i);$('#s'+i).scrollIntoView({behavior:'smooth',block:'start'});say(A[i].say,()=>mode&&play(i+1))}
+$('#tour').onclick=()=>{halt();mode=1;window.scrollTo({top:0,behavior:'smooth'});say(INTRO,()=>mode&&play(0))};
+$('#st').onclick=halt;$('#pz').onclick=function(){if(syn.paused){syn.resume();this.textContent='⏸ Pause'}else{syn.pause();this.textContent='▶ Resume'}};
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),c=e.target.closest('.chip');
+ if(l){halt();const i=+l.dataset.l;mark(i);say(A[i].say,()=>mark(-1))}
+ if(c)$('#s'+c.dataset.i).scrollIntoView({behavior:'smooth'})});
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body></html>

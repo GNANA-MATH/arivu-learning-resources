@@ -56,11 +56,25 @@ The framework can be adapted to topics such as calculus, differential equations,
 
 | Folder | Contents |
 |---|---|
-| [`articles/`](articles/) | Animated and illustrated articles that connect mathematical ideas with engineering and everyday contexts. The first article is [The Mathematics Behind Elevators](articles/mathematics-behind-elevators.html). |
+| [`articles/`](articles/) | Animated and illustrated articles that connect mathematical ideas with engineering and everyday contexts. Browse the [published article index below](#articles). |
 | [`cheatsheets/`](cheatsheets/) | Concise quick-reference sheets containing definitions, formulas, results, and worked reminders. |
 | [`lesson-plans/`](lesson-plans/) | Structured Engineering Mathematics lesson plans based on the ISTTPAPGSR framework. |
 | [`quizzes/`](quizzes/) | Quiz handbooks, classroom activities, and question sets for mathematical learning. |
 | [`handbooks/`](handbooks/) | Longer learning guides, instructional handbooks, and topic-based learning modules. |
+
+## Articles
+
+- [The Mathematics Behind Elevators](articles/mathematics-behind-elevators.html)
+- [Balancing the Impossible: A State-Space Controller in Action](articles/balancing-the-impossible-state-space-control.html)
+- [The Induction Cooktop: Faraday, Skin Effect and the Heat Equation](articles/induction-cooktop-heat-transfer.html)
+- [Does Food in an Air Fryer Reach the Set Temperature?](articles/air-fryer-transient-heat-transfer.html)
+- [Eight Algorithms in Under a Minute](articles/eight-machine-learning-algorithms.html)
+- [Grad, Div, Curl](articles/gradient-divergence-curl.html)
+- [How Does an Ultrasonic Sensor Measure Distance Without Touching an Object?](articles/ultrasonic-sensor-wave-equation-fourier-series.html)
+- [Three Theorems That Turn Fields into Engineering Design](articles/three-theorems-engineering-design.html)
+- [Waves and Heat: Three PDE Models Behind Everyday Engineering](articles/waves-and-heat-pde-models.html)
+- [Why Is an Iron’s Tip Cooler than Its Heel?](articles/heat-equation-household-appliances.html)
+- [கணக்கில் புலி · Episode 01 The Tiger and the Professor](articles/kanakkil-puli-tiger-and-professor.html)
 
 ## Mathematical Topics
 
