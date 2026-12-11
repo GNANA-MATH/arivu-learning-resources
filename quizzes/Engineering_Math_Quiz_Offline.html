@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Mathematics Quiz</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px}
+.container{max-width:1000px;margin:auto}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin:10px 0}
+button{padding:10px 16px;margin:5px;border:none;border-radius:8px;cursor:pointer}
+.option{display:block;width:100%;text-align:left;margin:8px 0}
+.correct{background:#14532d;color:white}
+.wrong{background:#7f1d1d;color:white}
+.score{font-size:1.2em;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Engineering Mathematics Quiz (Offline)</h1>
+<div class="card">
+<select id="topic"></select>
+<button onclick="newQuestion()">New Question</button>
+</div>
+<div class="card">
+<h3 id="question">Select a topic</h3>
+<div id="options"></div>
+<p id="answer"></p>
+</div>
+<div class="card score">Score: <span id="score">0</span></div>
+</div>
+
+<script>
+const QUESTION_BANK = {
+  "Probability & Statistics": [
+    { q:"If P(A)=0.6 and P(B)=0.4, and A,B are independent, find P(A∩B).", a:"0.24", opts:["0.24","0.10","0.40","0.20"] },
+    { q:"A fair die is rolled twice. P(sum=7) = ?",   a:"1/6",  opts:["1/6","1/9","5/36","1/12"] },
+    { q:"For a normal distribution, what % of data lies within μ±2σ?", a:"95.4%", opts:["68.3%","95.4%","99.7%","90%"] },
+    { q:"E[X] for a uniform distribution U(a,b) = ?", a:"(a+b)/2", opts:["(a+b)/2","ab","(b-a)/2","(a+b)/4"] },
+    { q:"Var(3X+2) if Var(X)=4 equals?",  a:"36", opts:["36","14","38","12"] },
+    { q:"The Poisson distribution models?", a:"Rare events in fixed interval", opts:["Continuous outcomes","Rare events in fixed interval","Binary trials","Normal approximation"] },
+    { q:"Bayes' theorem: P(A|B) = ?",      a:"P(B|A)P(A)/P(B)", opts:["P(B|A)P(A)/P(B)","P(A)P(B)","P(A∪B)","P(B|A)/P(A)"] },
+    { q:"Median of {2,4,7,9,11} = ?",      a:"7", opts:["7","6","8","9"] },
+    { q:"Correlation coefficient r lies in?", a:"[-1,1]", opts:["[-1,1]","[0,1]","(-∞,∞)","[0,∞)"] },
+    { q:"CLT states the sample mean is approximately ____ for large n.", a:"Normally distributed", opts:["Uniformly distributed","Normally distributed","Poisson distributed","Bimodal"] },
+  ],
+  "Optimization": [
+    { q:"The gradient of f(x,y)=x²+y² at (1,1) is?", a:"(2,2)", opts:["(2,2)","(1,1)","(2,1)","(0,0)"] },
+    { q:"KKT conditions apply to?", a:"Constrained optimization", opts:["Linear systems","Constrained optimization","Random walks","Fourier series"] },
+    { q:"Simplex method is used for?", a:"Linear programming", opts:["Linear programming","Eigenvalue problems","Integration","ODEs"] },
+    { q:"A convex function f satisfies?", a:"f(λx+(1-λ)y) ≤ λf(x)+(1-λ)f(y)", opts:["f(λx+(1-λ)y) ≤ λf(x)+(1-λ)f(y)","f''(x)<0","f is monotone","f(x)=f(-x)"] },
+    { q:"Lagrange multiplier λ satisfies?", a:"∇f = λ∇g", opts:["∇f = λ∇g","∇f·∇g=0","∇f+∇g=0","∇f/∇g=1"] },
+    { q:"Golden-section search is used for?", a:"1D unimodal minimization", opts:["1D unimodal minimization","Matrix inversion","PDE solving","Fourier analysis"] },
+    { q:"Dual problem of a minimization LP?", a:"A maximization LP", opts:["A maximization LP","Another minimization LP","A quadratic program","An integer program"] },
+    { q:"Newton's method update: x_{n+1} = ?", a:"x_n − f(x_n)/f'(x_n)", opts:["x_n − f(x_n)/f'(x_n)","x_n + f(x_n)","x_n/f(x_n)","x_n·f'(x_n)"] },
+    { q:"Steepest descent direction is?", a:"−∇f", opts:["−∇f","∇f","∇²f","−∇²f"] },
+    { q:"Condition for local minimum: f''(x) = ?", a:"> 0", opts:["> 0","< 0","= 0","≠ 0"] },
+  ],
+  "Linear Algebra": [
+    { q:"det(AB) = ?",                        a:"det(A)·det(B)", opts:["det(A)·det(B)","det(A)+det(B)","det(A-B)","det(A)/det(B)"] },
+    { q:"Rank-nullity theorem: rank(A)+nullity(A)=?", a:"n (number of columns)", opts:["n (number of columns)","m (number of rows)","det(A)","tr(A)"] },
+    { q:"Eigenvalue of A: Ax=λx means?",      a:"x is eigenvector of A", opts:["x is eigenvector of A","A is symmetric","A is invertible","x is null vector"] },
+    { q:"For orthogonal matrix Q: Q⁻¹=?",     a:"Qᵀ", opts:["Qᵀ","Q","−Q","Q²"] },
+    { q:"Trace of A = sum of?",               a:"Eigenvalues", opts:["Eigenvalues","Singular values","Columns","Diagonal+1"] },
+    { q:"SVD decomposes A as?",               a:"UΣVᵀ", opts:["UΣVᵀ","LDU","QR","PLU"] },
+    { q:"Gram-Schmidt process produces?",     a:"Orthonormal basis", opts:["Orthonormal basis","LU decomposition","Eigenvalues","Determinant"] },
+    { q:"A matrix is positive definite iff?", a:"All eigenvalues > 0", opts:["All eigenvalues > 0","det(A)>0","tr(A)>0","A is diagonal"] },
+    { q:"dim(ker A) is called?",              a:"Nullity of A", opts:["Nullity of A","Rank of A","Trace of A","Norm of A"] },
+    { q:"Cayley-Hamilton theorem states?",    a:"A satisfies its own characteristic polynomial", opts:["A satisfies its own characteristic polynomial","A is diagonalisable","det(A)≠0","A is symmetric"] },
+  ],
+  "Numerical Methods": [
+    { q:"Order of convergence of Newton-Raphson method?", a:"2 (quadratic)", opts:["1 (linear)","2 (quadratic)","3 (cubic)","0.5"] },
+    { q:"Simpson's 1/3 rule integrates exactly polynomials up to degree?", a:"3", opts:["1","2","3","4"] },
+    { q:"Euler's method: y_{n+1} = ?",        a:"y_n + h·f(x_n,y_n)", opts:["y_n + h·f(x_n,y_n)","y_n − h·f","y_n·h","y_n/h"] },
+    { q:"Gauss-Seidel method is used for?",   a:"Solving linear systems iteratively", opts:["Solving linear systems iteratively","Eigenvalue finding","Numerical integration","Root finding"] },
+    { q:"Bisection method requires?",         a:"f(a)·f(b) < 0", opts:["f(a)·f(b) < 0","f(a)=0","f'(a)=0","f(a)>0"] },
+    { q:"Runge-Kutta 4th order uses how many function evaluations per step?", a:"4", opts:["2","3","4","5"] },
+    { q:"Truncation error of Euler's method is O(?)", a:"h", opts:["h","h²","h³","√h"] },
+    { q:"LU decomposition: A = LU, where L is?", a:"Lower triangular", opts:["Lower triangular","Upper triangular","Diagonal","Orthogonal"] },
+    { q:"Interpolation polynomial through n+1 points has degree at most?", a:"n", opts:["n","n+1","n−1","2n"] },
+    { q:"Newton's divided difference interpolation for equal spacing reduces to?", a:"Newton's forward difference formula", opts:["Newton's forward difference formula","Lagrange form","Simpson's rule","Gaussian quadrature"] },
+  ],
+  "Laplace & Fourier": [
+    { q:"L{eᵃᵗ} = ?",        a:"1/(s−a)", opts:["1/(s−a)","1/(s+a)","s/(s−a)","a/s²"] },
+    { q:"L{tⁿ} = ?",         a:"n!/sⁿ⁺¹", opts:["n!/sⁿ⁺¹","1/sⁿ","n/s","sⁿ/n!"] },
+    { q:"Final value theorem: lim(t→∞)f(t) = ?", a:"lim(s→0) sF(s)", opts:["lim(s→0) sF(s)","lim(s→∞) sF(s)","F(0)","F(∞)"] },
+    { q:"Convolution theorem: L{f*g} = ?", a:"F(s)·G(s)", opts:["F(s)·G(s)","F(s)+G(s)","F(s)/G(s)","F(s)−G(s)"] },
+    { q:"Fourier series of an even function contains?", a:"Only cosine terms", opts:["Only cosine terms","Only sine terms","Both sine and cosine","Neither"] },
+    { q:"Parseval's theorem relates?", a:"Energy in time and frequency domains", opts:["Energy in time and frequency domains","Laplace and Z-transforms","Eigenvalues and trace","Gradient and Hessian"] },
+    { q:"The Fourier transform of a Gaussian is?", a:"Another Gaussian", opts:["Another Gaussian","A rectangle","A sinc function","An exponential"] },
+    { q:"L{sin(ωt)} = ?",     a:"ω/(s²+ω²)", opts:["ω/(s²+ω²)","s/(s²+ω²)","1/(s²−ω²)","ω/s"] },
+    { q:"Dirichlet conditions are sufficient for?", a:"Fourier series convergence", opts:["Fourier series convergence","Laplace transform existence","Z-transform convergence","Lyapunov stability"] },
+    { q:"L{f'(t)} = ?",       a:"sF(s)−f(0)", opts:["sF(s)−f(0)","sF(s)","F(s)/s","s²F(s)"] },
+  ],
+  "Z-Transform": [
+    { q:"Z{δ[n]} = ?",               a:"1", opts:["1","z","1/z","z/(z−1)"] },
+    { q:"Z{u[n]} = ?  (unit step)",  a:"z/(z−1)", opts:["z/(z−1)","1/(z−1)","z","z²/(z−1)"] },
+    { q:"Z{aⁿu[n]} = ?",             a:"z/(z−a)", opts:["z/(z−a)","1/(z−a)","a/(z−a)","z/(z+a)"] },
+    { q:"ROC for causal stable systems lies?", a:"Outside a circle |z|>r", opts:["Outside a circle |z|>r","Inside unit circle","On unit circle","Everywhere"] },
+    { q:"Z-transform time-shift property: Z{x[n−k]} = ?", a:"z⁻ᵏ X(z)", opts:["z⁻ᵏ X(z)","zᵏ X(z)","X(z−k)","X(z)/k"] },
+    { q:"Initial value theorem: x[0] = ?", a:"lim(z→∞) X(z)", opts:["lim(z→∞) X(z)","lim(z→0) X(z)","X(1)","X(−1)"] },
+    { q:"Final value theorem: lim(n→∞)x[n] = ?", a:"lim(z→1)(z−1)X(z)", opts:["lim(z→1)(z−1)X(z)","lim(z→0) X(z)","X(1)","X(∞)"] },
+    { q:"The Z-transform of nᵃⁿu[n] uses?", a:"Differentiation in z-domain", opts:["Differentiation in z-domain","Convolution","Time reversal","Modulation"] },
+    { q:"Inverse Z-transform by partial fractions requires?", a:"Factoring denominator polynomial", opts:["Factoring denominator polynomial","Integration in s-domain","FFT","Matrix inversion"] },
+    { q:"Z{x[n]*h[n]} = ?",          a:"X(z)·H(z)", opts:["X(z)·H(z)","X(z)+H(z)","X(z)/H(z)","X(z)−H(z)"] },
+  ],
+};
+
+let score=0,current=null;
+
+const topicSel=document.getElementById('topic');
+Object.keys(QUESTION_BANK).forEach(t=>{
+ let o=document.createElement('option');
+ o.textContent=t;o.value=t;topicSel.appendChild(o);
+});
+
+function newQuestion(){
+ const topic=topicSel.value;
+ const qs=QUESTION_BANK[topic];
+ current=qs[Math.floor(Math.random()*qs.length)];
+ document.getElementById('question').textContent=current.q;
+ document.getElementById('answer').textContent='';
+ const div=document.getElementById('options');
+ div.innerHTML='';
+ current.opts.forEach(opt=>{
+   const b=document.createElement('button');
+   b.className='option';
+   b.textContent=opt;
+   b.onclick=()=>check(opt,b);
+   div.appendChild(b);
+ });
+}
+
+function check(opt,btn){
+ const ans=current.a;
+ document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ if(opt===ans){
+   btn.classList.add('correct');
+   score++;
+ } else {
+   btn.classList.add('wrong');
+ }
+ document.getElementById('score').textContent=score;
+ document.getElementById('answer').textContent='Correct Answer: '+ans;
+}
+
+if(topicSel.options.length) newQuestion();
+</script>
+</body>
+</html>
