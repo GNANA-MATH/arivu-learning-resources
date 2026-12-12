@@ -114,3 +114,33 @@
 /* Responsive hero heading and keyboard hint */
 .hero h1{text-wrap:balance;font-size:clamp(2.2rem,5.4vw,4.25rem)}
 @media(max-width:600px){.hero h1{font-size:clamp(2.2rem,9vw,3rem)}}
+
+/* Fourier lab controls */
+.fourier-tools{display:grid;gap:10px;margin:0 0 14px;width:100%}
+.wave-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.wave-tabs button{border:1px solid var(--line);background:#fff;color:#637480;border-radius:20px;padding:7px 13px;font-size:10px;font-weight:700;cursor:pointer}
+.wave-tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.harmonic-control{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;color:var(--navy)}
+.harmonic-control output{min-width:1.6em;color:var(--teal)}
+.harmonic-control input{flex:1;max-width:220px;accent-color:var(--teal)}
+.fourier-terms{font:italic 13px/1.6 Georgia,serif;color:var(--navy);margin:-6px 0 12px;max-width:520px}
+.wave-tabs button:focus-visible,.harmonic-control input:focus-visible,.stage-node:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Gentle reveal on scroll (added by script.js only when motion is allowed) */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+/* ISTTPAPGSR stage timeline */
+.stage-timeline{display:grid;gap:14px}
+.stage-bar{height:2px;background:rgba(255,255,255,.14);border-radius:2px}
+.stage-bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .24s linear}
+.stage-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stage-node{width:100%;display:grid;gap:4px;justify-items:center;padding:10px 4px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#9fb3be;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.stage-node b{font:700 22px Georgia,serif}
+.stage-node small{font-size:9px;line-height:1.25;text-align:center}
+.stage-node.lit{color:#d5e0e4;border-color:rgba(230,189,105,.45)}
+.stage-node.lit b{color:var(--gold)}
+.stage-node.active{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.stage-node.active b{color:var(--navy)}
+.stage-detail{border-left:2px solid var(--gold);padding:4px 0 4px 14px;display:grid;gap:3px;min-height:60px}
+.stage-detail strong{font:700 13px Manrope,sans-serif;color:#fff}
+.stage-detail span{font-size:12px;line-height:1.7;color:#c0cdd4}
+@media(max-width:600px){.stage-node small{display:none}.stage-node b{font-size:19px}}
