@@ -83,6 +83,106 @@
       card.append(number,title,link);container.append(card);
     });
   }
+
+  // Render the complete visual-article collection below the compact section banner.
+  function renderVisualArticles(){
+    const container=document.getElementById("visualArticleGrid");
+    resources.filter(item=>item.category==="article").forEach((item,index)=>{
+      const card=document.createElement("article");card.className="visual-article-card";
+      const number=document.createElement("span");number.className="article-number";number.textContent="VISUAL ARTICLE "+String(index+1).padStart(2,"0");
+      const title=document.createElement("h4");title.textContent=item.title;
+      const description=document.createElement("p");description.textContent=item.description;
+      const link=document.createElement("a");link.href=resourceUrl(item);link.target="_blank";link.rel="noopener";link.textContent="Read article ↗";
+      card.append(number,title,description,link);container.append(card);
+    });
+  }
+
+  // Draw rotating Fourier harmonics (epicycles) and their accumulated waveform.
+  function initialiseFourierAnimation(){
+    const canvas=document.getElementById("fourierCanvas");
+    const toggle=document.getElementById("fourierToggle");
+    const status=document.getElementById("fourierStatus");
+    if(!canvas||!toggle||!status)return;
+    const context=canvas.getContext("2d");
+    const harmonics=[1,3,5,7,9];
+    const amplitudes=harmonics.map(n=>1/n);
+    let phase=0,playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let animationFrame=0,lastTime=0,viewWidth=700,viewHeight=245;
+    const history=[];
+
+    // Resize the canvas sharply for Retina displays while keeping CSS dimensions responsive.
+    function resizeCanvas(){
+      const bounds=canvas.getBoundingClientRect();
+      const ratio=Math.min(window.devicePixelRatio||1,2);
+      viewWidth=Math.max(320,bounds.width);
+      viewHeight=Math.max(180,bounds.height);
+      canvas.width=Math.round(viewWidth*ratio);
+      canvas.height=Math.round(viewHeight*ratio);
+      context.setTransform(ratio,0,0,ratio,0,0);
+      drawFrame();
+    }
+
+    // Draw the rotating-vector chain on the left and the generated periodic wave on the right.
+    function drawFrame(){
+      const w=viewWidth,h=viewHeight;
+      context.clearRect(0,0,w,h);
+      const compact=w<480;
+      const originX=compact?w*.25:w*.22;
+      const originY=h*.5;
+      const scale=Math.min(h*.30,w*.105);
+      const waveX=w*.48;
+      const waveWidth=w-waveX-12;
+      context.lineWidth=1;
+      context.strokeStyle="rgba(255,255,255,.16)";
+      context.beginPath();context.moveTo(8,originY);context.lineTo(w-8,originY);context.stroke();
+      let x=originX,y=originY;
+      harmonics.forEach((n,index)=>{
+        const radius=scale*amplitudes[index]*1.55;
+        context.beginPath();context.arc(x,y,radius,0,Math.PI*2);
+        context.strokeStyle="rgba(230,189,105,"+(0.5-index*.065)+")";context.lineWidth=1;context.stroke();
+        const angle=phase*n;
+        const nextX=x+radius*Math.cos(angle);
+        const nextY=y-radius*Math.sin(angle);
+        context.beginPath();context.moveTo(x,y);context.lineTo(nextX,nextY);
+        context.strokeStyle=index===0?"#e6bd69":"#8ed0c1";context.lineWidth=2.1;context.stroke();
+        context.beginPath();context.arc(nextX,nextY,3.2,0,Math.PI*2);
+        context.fillStyle="#fff";context.fill();
+        x=nextX;y=nextY;
+      });
+      context.beginPath();context.moveTo(x,y);context.lineTo(waveX,y);
+      context.strokeStyle="#e6bd69";context.lineWidth=1.4;context.stroke();
+      history.unshift(y);
+      if(history.length>waveWidth)history.pop();
+      context.beginPath();
+      history.forEach((value,index)=>{
+        const px=waveX+index;
+        const py=originY-(value-originY)*1.15;
+        if(index===0)context.moveTo(px,py);else context.lineTo(px,py);
+      });
+      context.strokeStyle="#8ed0c1";context.lineWidth=2.5;context.stroke();
+      context.fillStyle="rgba(255,255,255,.72)";
+      context.font="10px DM Sans, sans-serif";
+      context.fillText("ROTATING HARMONICS",8,15);
+      context.fillText("SUM WAVE",waveX,15);
+    }
+
+    // Advance phase at a time-based rate so the animation remains smooth across displays.
+    function animate(timestamp){
+      if(!playing)return;
+      if(lastTime)phase+=(timestamp-lastTime)*.00065;
+      lastTime=timestamp;
+      drawFrame();
+      animationFrame=requestAnimationFrame(animate);
+    }
+    function start(){if(playing)return;playing=true;lastTime=0;toggle.textContent="Pause animation";status.textContent="Animation running";animationFrame=requestAnimationFrame(animate);}
+    function pause(){playing=false;cancelAnimationFrame(animationFrame);toggle.textContent="Play animation";status.textContent="Animation paused";}
+    toggle.addEventListener("click",()=>playing?pause():start());
+    if("ResizeObserver"in window)new ResizeObserver(resizeCanvas).observe(canvas);else window.addEventListener("resize",resizeCanvas);
+    resizeCanvas();
+    if(playing){toggle.textContent="Pause animation";status.textContent="Animation running";animationFrame=requestAnimationFrame(animate);}
+    else{toggle.textContent="Play animation";status.textContent="Paused for reduced-motion preference";}
+  }
+
   filters.addEventListener("click",event=>{const button=event.target.closest("[data-filter]");if(button)setFilter(button.dataset.filter);});
   search.addEventListener("input",renderResources);
   document.getElementById("clearSearch").addEventListener("click",()=>{search.value="";setFilter("all");search.focus();});
@@ -95,5 +195,5 @@
   document.addEventListener("keydown",event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"){event.preventDefault();search.focus();}});
   document.getElementById("year").textContent=new Date().getFullYear();
   document.getElementById("statTotal").textContent=resources.length;
-  renderQuickHighlights();renderResources();
+  renderQuickHighlights();renderResources();renderVisualArticles();initialiseFourierAnimation();
 })();
