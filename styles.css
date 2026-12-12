@@ -94,3 +94,19 @@
 @media(prefers-reduced-motion:reduce){
   .arivu-expansion-item{animation:none}
 }
+
+/* ARIVU identity and fallback-resource refinements */
+.arivu-tagline{margin:0 0 10px;color:#f0d79f;font:600 14px/1.6 Manrope,sans-serif;letter-spacing:.01em}
+.start-here{margin:12px 0 0;color:#c5d1d9;font-size:11px}
+.start-here a{color:#f0d79f;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fourier-note{max-width:520px;color:var(--muted);font-size:11px;line-height:1.7;margin:-8px 0 15px}
+.fourier-equation sub{font-size:.62em}
+.resource-fallback{margin:18px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.resource-fallback h3{font:700 15px Manrope;color:var(--navy)}
+.resource-fallback ul{columns:2;column-gap:32px;padding-left:20px}
+.resource-fallback li{break-inside:avoid;margin:0 0 7px;font-size:12px}
+.resource-fallback a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.footer-resource-links{display:flex;gap:12px 20px;flex-wrap:wrap}
+.footer-resource-links a{font-size:10px;color:#c6d4d9}
+.footer-resource-links a:hover{text-decoration:underline}
+@media(max-width:600px){.arivu-tagline{font-size:12px}.resource-fallback ul{columns:1}.footer-resource-links{flex-direction:column;gap:8px}}
