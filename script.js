@@ -104,11 +104,47 @@
     const status=document.getElementById("fourierStatus");
     if(!canvas||!toggle||!status)return;
     const context=canvas.getContext("2d");
-    const harmonics=[1,3,5,7,9];
-    const amplitudes=harmonics.map(n=>1/n);
+    let harmonics=[],amplitudes=[],signs=[],waveType="square",termCount=5;
     let phase=0,playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let animationFrame=0,lastTime=0,viewWidth=700,viewHeight=245;
     const history=[];
+    const equationBox=document.querySelector(".fourier-equation"),termsBox=document.getElementById("fourierTerms");
+    const noteBox=document.getElementById("fourierNote"),captionBox=document.getElementById("fourierCaption");
+    const slider=document.getElementById("harmonicSlider"),countOutput=document.getElementById("harmonicCount");
+    // Each waveform: harmonic numbers, amplitude denominators, signs and the closed-form series shown to the reader.
+    const waves={
+      square:{name:"Square wave",n:i=>2*i+1,den:n=>n,sign:()=>1,lead:"(4/π)",
+        formula:"f(t) = (4/π) ∑<sub>n = 1, 3, 5, …</sub> sin(nωt)/n"},
+      sawtooth:{name:"Sawtooth wave",n:i=>i+1,den:n=>n,sign:n=>n%2?1:-1,lead:"2",
+        formula:"f(t) = 2 ∑<sub>n = 1, 2, 3, …</sub> (−1)<sup>n+1</sup> sin(nωt)/n"},
+      triangle:{name:"Triangle wave",n:i=>2*i+1,den:n=>n*n,sign:n=>((n-1)/2)%2===0?1:-1,lead:"(8/π²)",
+        formula:"f(t) = (8/π²) ∑<sub>n = 1, 3, 5, …</sub> (−1)<sup>(n−1)/2</sup> sin(nωt)/n²"}
+    };
+    // Rebuild harmonic list, on-screen text and a pre-filled waveform whenever the wave or term count changes.
+    function rebuild(){
+      const wave=waves[waveType];
+      harmonics=[];amplitudes=[];signs=[];
+      for(let i=0;i<termCount;i++){const n=wave.n(i);harmonics.push(n);amplitudes.push(1/wave.den(n));signs.push(wave.sign(n));}
+      const norm=Math.min(1,1.79/amplitudes.reduce((a,b)=>a+b,0));
+      amplitudes=amplitudes.map(a=>a*norm);
+      const fraction=d=>d===1?"":"(1/"+d+") ";
+      const shown=harmonics.slice(0,4).map((n,i)=>(i?(signs[i]<0?" − ":" + "):(signs[i]<0?"−":""))+fraction(wave.den(n))+"sin "+(n===1?"":n)+"ωt").join("");
+      equationBox.innerHTML=wave.formula;
+      equationBox.setAttribute("aria-label","Series for the "+wave.name.toLowerCase());
+      termsBox.textContent="First terms: "+wave.lead+" [ "+shown+(termCount>4?" + …":"")+" ]";
+      noteBox.textContent=wave.name+" built from its first "+termCount+(termCount===1?" harmonic":" harmonics")+". Add more harmonics to see the corners sharpen and the overshoot near each jump (Gibbs phenomenon).";
+      captionBox.textContent=(wave.name+" approximation · "+termCount+(termCount===1?" term":" terms")).toUpperCase();
+      countOutput.textContent=termCount;
+      history.length=0;
+      const steps=Math.ceil(viewWidth*.55);
+      for(let i=0;i<steps;i++){phase+=.0105;drawFrame();}
+    }
+    document.querySelectorAll("[data-wave]").forEach(button=>button.addEventListener("click",()=>{
+      waveType=button.dataset.wave;
+      document.querySelectorAll("[data-wave]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+      rebuild();
+    }));
+    slider.addEventListener("input",()=>{termCount=Number(slider.value);rebuild();});
 
     // Resize the canvas sharply for Retina displays while keeping CSS dimensions responsive.
     function resizeCanvas(){
@@ -140,7 +176,7 @@
         const radius=scale*amplitudes[index]*1.55;
         context.beginPath();context.arc(x,y,radius,0,Math.PI*2);
         context.strokeStyle="rgba(230,189,105,"+(0.5-index*.065)+")";context.lineWidth=1;context.stroke();
-        const angle=phase*n;
+        const angle=phase*n+(signs[index]<0?Math.PI:0);
         const nextX=x+radius*Math.cos(angle);
         const nextY=y-radius*Math.sin(angle);
         context.beginPath();context.moveTo(x,y);context.lineTo(nextX,nextY);
@@ -178,7 +214,7 @@
     function pause(){playing=false;cancelAnimationFrame(animationFrame);toggle.textContent="Play animation";status.textContent="Animation paused";}
     toggle.addEventListener("click",()=>playing?pause():start());
     if("ResizeObserver"in window)new ResizeObserver(resizeCanvas).observe(canvas);else window.addEventListener("resize",resizeCanvas);
-    resizeCanvas();
+    rebuild();resizeCanvas();
     if(playing){toggle.textContent="Pause animation";status.textContent="Animation running";animationFrame=requestAnimationFrame(animate);}
     else{toggle.textContent="Play animation";status.textContent="Paused for reduced-motion preference";}
   }
@@ -199,5 +235,76 @@
   document.getElementById("statArticles").textContent=categoryCount("article");
   document.getElementById("statReferences").textContent=categoryCount("quick-reference");
   document.getElementById("statTeaching").textContent=resources.filter(resource=>["handbook","lesson-plan","quiz"].includes(resource.category)).length;
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Count the statistics up from zero once, when the strip first scrolls into view.
+  function initialiseCountUp(){
+    const strip=document.querySelector(".stats-strip");
+    if(!strip||reducedMotion||!("IntersectionObserver"in window))return;
+    const numbers=[...strip.querySelectorAll("strong")],targets=numbers.map(el=>Number(el.textContent));
+    numbers.forEach(el=>el.textContent="0");
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting)return;
+      observer.disconnect();
+      const start=performance.now(),duration=900;
+      (function tick(now){
+        const t=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-t,3);
+        numbers.forEach((el,i)=>el.textContent=Math.round(targets[i]*eased));
+        if(t<1)requestAnimationFrame(tick);
+      })(start);
+    },{threshold:.6});
+    observer.observe(strip);
+  }
+  // Fade selected blocks in once as they scroll into view; skipped entirely when reduced motion is requested.
+  function initialiseReveal(){
+    if(reducedMotion||!("IntersectionObserver"in window))return;
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}
+    }),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+    document.querySelectorAll(".fourier-feature,.visual-articles-heading,.mini-card,.teaching-panel,.about-copy").forEach((el,i)=>{
+      el.classList.add("reveal");el.style.transitionDelay=(i%4)*70+"ms";observer.observe(el);
+    });
+  }
+  // Interactive ISTTPAPGSR timeline: stages light up in order on first view; any stage can be selected.
+  function initialiseStageTimeline(){
+    const box=document.getElementById("stageTimeline");
+    if(!box)return;
+    const stages=[
+      ["I","Interactive Introduction","Activates prior knowledge through questions, visual prompts and demonstrations."],
+      ["S","Story Telling","Introduces the concept through a story or engineering situation that stirs curiosity."],
+      ["T","Theory Development","Builds definitions, notation, properties and derivations with conceptual clarity."],
+      ["T","Theory to Practice","Bridges theory and computation through formulas, substitution and interpretation."],
+      ["P","Problem Solving","Given → Required → Method → Solution → Verification → Interpretation."],
+      ["A","Applications","Connects the concept to engineering disciplines and everyday technology."],
+      ["P","Tutorial Problem","Guided practice with graded problems, from basic exercises to challenging applications."],
+      ["G","Group Activities","Collaborative learning through quizzes, relay races and Math Charades."],
+      ["S","Summary","Consolidates key results, formulas, common mistakes and learning outcomes."],
+      ["R","References","Textbooks, scholarly articles and other reliable sources."]
+    ];
+    box.className="stage-timeline";
+    box.innerHTML='<div class="stage-bar" aria-hidden="true"><span></span></div><ol class="stage-list"></ol><div class="stage-detail" aria-live="polite"></div>';
+    const list=box.querySelector(".stage-list"),detail=box.querySelector(".stage-detail"),bar=box.querySelector(".stage-bar span");
+    const buttons=stages.map((stage,i)=>{
+      const item=document.createElement("li"),button=document.createElement("button");
+      button.type="button";button.className="stage-node";button.setAttribute("aria-label","Stage "+(i+1)+": "+stage[1]);
+      button.innerHTML="<b>"+stage[0]+"</b><small>"+stage[1]+"</small>";
+      button.addEventListener("click",()=>select(i));
+      item.append(button);list.append(item);return button;
+    });
+    function select(i){
+      buttons.forEach((b,j)=>{b.classList.toggle("active",i===j);b.setAttribute("aria-pressed",String(i===j));});
+      detail.innerHTML="<strong>Stage "+(i+1)+" of 10 · "+stages[i][1]+"</strong><span>"+stages[i][2]+"</span>";
+    }
+    function light(count){buttons.forEach((b,j)=>b.classList.toggle("lit",j<count));bar.style.width=(count*10)+"%";}
+    select(0);
+    if(reducedMotion||!("IntersectionObserver"in window)){light(10);return;}
+    light(0);
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting)return;
+      observer.disconnect();
+      let count=0;const timer=setInterval(()=>{light(++count);if(count>=10)clearInterval(timer);},240);
+    },{threshold:.4});
+    observer.observe(box);
+  }
   renderQuickHighlights();renderResources();renderVisualArticles();initialiseFourierAnimation();
+  initialiseCountUp();initialiseReveal();initialiseStageTimeline();
 })();
