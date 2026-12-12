@@ -6,13 +6,13 @@ ARIVU (அறிவு) is the Tamil word for *knowledge*. This repository bring
 
 ## About ARIVU
 
-ARIVU focuses on learning and knowledge: animated articles, quick-reference materials, lesson plans, quizzes, handbooks, and other educational resources.
+ARIVU — **Animated Articles and Applications · Reference and Revision Cheatsheets · Interactive Labs and Tools · Visual Learning Resources · Unified Open Educational Content** — focuses on learning and knowledge. Its guiding line is: **Knowledge for learners, made open, visual and interactive.**
 
 Within the GNANA-MATH initiative:
 
 - **GNANA-MATH** is the umbrella academic initiative: Academic Research · Mathematics · Education.
-- **ARIVU** focuses on learning and knowledge.
-- **SUTRA** focuses on research and computation.
+- **ARIVU** focuses on learning resources: animated articles, applications, revision references, interactive labs and visual learning.
+- **SUTRA** focuses on mathematical research, computation and reproducibility.
 
 ## Who Can Use These Resources?
 
@@ -51,6 +51,22 @@ The framework aims to:
 5. Support independent learning and long-term knowledge retention.
 
 The framework can be adapted to topics such as calculus, differential equations, linear algebra, transforms, numerical methods, and mathematical modelling.
+
+## ARIVU Identity
+
+| Letter | Expansion |
+|---|---|
+| **A** | Animated Articles and Applications |
+| **R** | Reference and Revision Cheatsheets |
+| **I** | Interactive Labs and Tools |
+| **V** | Visual Learning Resources |
+| **U** | Unified Open Educational Content |
+
+**ARIVU: Knowledge for learners, made open, visual and interactive.**
+
+## Resource Catalogue
+
+The published catalogue currently contains **30 resources**: 11 visual articles, 8 quick references and 11 teaching resources (2 handbooks, 2 lesson plans and 7 quizzes or classroom activities). Lesson-plan PDFs are also organised in the handbooks folder for convenience; those duplicate file copies are counted only once in the catalogue.
 
 ## Repository Contents
 
@@ -112,11 +128,7 @@ arivu-learning-resources/
 
 ## Contributions and Corrections
 
-Mathematical accuracy is a priority.
-
-If you identify an error or have a constructive suggestion:
-
-1. Open an Issue in this repository.
+Mathematical accuracy is a priority. If you identify an error or have a constructive suggestion, [open an Issue in this repository](https://github.com/GNANA-MATH/arivu-learning-resources/issues/new/choose).
 2. Identify the resource filename and the relevant section, page, or line.
 3. Describe the mathematical or instructional issue clearly.
 4. Where possible, include a reference or a suggested correction.
@@ -131,10 +143,12 @@ Unless a resource states otherwise, original educational materials in this repos
 
 ## Suggested Citation
 
+A machine-readable citation record is already provided in [CITATION.cff](CITATION.cff). Use GitHub's **Cite this repository** facility or cite the project as:
+
 Gnanaraj, V. *ARIVU Learning Resources*. GNANA-MATH, GitHub repository.  
 https://github.com/GNANA-MATH/arivu-learning-resources
 
-When citing a particular resource, include its title, filename or URL, and the date or version accessed. A machine-readable citation file may be added as the repository develops.
+When citing an individual resource, include its title, filename or URL, and the date or version accessed.
 
 ## Author
 
@@ -147,4 +161,4 @@ Website: https://gnana-math.github.io/gnana-math-learning-centre/
 
 ---
 
-*ARIVU — Learning and Knowledge | A GNANA-MATH initiative*
+*ARIVU — Knowledge for learners, made open, visual and interactive | A GNANA-MATH initiative*
