@@ -36,3 +36,61 @@
 @media(max-width:800px){.fourier-feature{grid-template-columns:1fr}.fourier-copy{padding:25px}.visual-articles-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.visual-learning-section{padding-bottom:52px}.visual-banner{padding:25px 20px;min-height:0}.visual-banner h2{font-size:25px}.visual-banner-mark{font-size:27px;gap:6px}.visual-content{padding:24px 16px 0}.fourier-copy{padding:22px 18px}.fourier-copy h3{font-size:20px}#fourierCanvas{height:210px}.fourier-stage{padding:10px}.visual-articles-heading{margin-top:32px;align-items:flex-start}.visual-articles-heading h3{font-size:22px}.visual-articles-grid{grid-template-columns:1fr;gap:10px}.visual-article-card{min-height:150px}}
 @media(prefers-reduced-motion:reduce){.visual-article-card{transition:none}}
+
+
+/* ARIVU name expansion in the hero */
+.arivu-expansion{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+  margin:22px 0 18px;
+  max-width:690px;
+}
+.arivu-expansion-item{
+  min-width:0;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:10px 9px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;
+  background:rgba(255,255,255,.055);
+  animation:arivuReveal .55s both;
+}
+.arivu-expansion-item:nth-child(2){animation-delay:.07s}
+.arivu-expansion-item:nth-child(3){animation-delay:.14s}
+.arivu-expansion-item:nth-child(4){animation-delay:.21s}
+.arivu-expansion-item:nth-child(5){animation-delay:.28s}
+.arivu-letter{
+  flex:0 0 24px;
+  width:24px;height:24px;
+  display:grid;place-items:center;
+  border-radius:6px;
+  background:var(--gold);
+  color:var(--navy);
+  font:800 13px Manrope,sans-serif;
+}
+.arivu-meaning{
+  color:#e0e9ed;
+  font-size:9px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:.005em;
+}
+@keyframes arivuReveal{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:800px){
+  .arivu-expansion{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+  .arivu-expansion-item:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .arivu-expansion{grid-template-columns:1fr;gap:7px;margin:18px 0 15px}
+  .arivu-expansion-item{align-items:center;padding:9px 11px}
+  .arivu-expansion-item:last-child{grid-column:auto}
+  .arivu-meaning{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .arivu-expansion-item{animation:none}
+}
