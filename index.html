@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a43">
   <meta name="description" content="ARIVU — open, visual and interactive mathematics learning resources: animated articles, applications, reference cheatsheets, interactive labs, lesson plans and quizzes from GNANA-MATH.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://gnana-math.github.io/arivu-learning-resources/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ARIVU · GNANA-MATH">
   <meta property="og:title" content="ARIVU — Knowledge for learners">
   <meta property="og:description" content="Mathematics learning resources made open, visual and interactive: animated articles, applications, reference cheatsheets and interactive labs.">
   <meta property="og:url" content="https://gnana-math.github.io/arivu-learning-resources/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://gnana-math.github.io/arivu-learning-resources/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gnana-math.github.io/arivu-learning-resources/social-preview.png">
   <title>ARIVU | GNANA-MATH Learning Resources</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +34,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A GNANA-MATH INITIATIVE</p><h1>Mathematics made<br><em>visible. Meaningful.</em></h1>
+    <section class="hero"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A GNANA-MATH INITIATIVE</p><h1>Mathematics made <em>visible. Meaningful.</em></h1>
           <div class="arivu-expansion" aria-label="The meaning of ARIVU">
             <div class="arivu-expansion-item"><span class="arivu-letter">A</span><span class="arivu-meaning">Animated Articles and Applications</span></div>
             <div class="arivu-expansion-item"><span class="arivu-letter">R</span><span class="arivu-meaning">Reference and Revision Cheatsheets</span></div>
@@ -41,7 +46,7 @@
           <p class="hero-description">Explore open learning resources in Engineering Mathematics — animated articles, applications, concise references, structured lesson plans and interactive classroom activities.</p>
           <p class="start-here">New to ARIVU? <a href="#articles">Start with the Fourier visualisation ↓</a></p><div class="hero-actions"><a class="button button-light" href="#explore">Explore resources <span aria-hidden="true">↘</span></a><a class="text-link text-link-light" href="https://github.com/GNANA-MATH/arivu-learning-resources" target="_blank" rel="noopener">View repository ↗</a></div><div class="hero-note"><span class="pulse-dot"></span> Open resources for students, teachers and independent learners</div></div>
       <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="math-card math-card-main"><span class="math-label">MATHEMATICAL THINKING</span><div class="math-formula">∫ f(x) dx</div><div class="math-sub">From concepts to applications</div></div><div class="math-card math-card-small"><span>∑</span><small>STRUCTURE</small></div><div class="math-card math-card-side"><span>∇</span><small>DISCOVERY</small></div><div class="art-cross">+</div><div class="art-dot dot-a"></div><div class="art-dot dot-b"></div></div></div><div class="hero-bottom"><span>LEARN · CONNECT · APPLY</span><span>MATHEMATICS FOR ENGINEERING & BEYOND</span></div></section>
-    <section class="stats-strip" aria-label="Resource statistics"><div class="stat"><strong id="statTotal">30</strong><span>Learning resources</span></div><div class="stat"><strong>11</strong><span>Visual articles</span></div><div class="stat"><strong>8</strong><span>Quick references</span></div><div class="stat"><strong>11</strong><span>Teaching resources</span></div></section>
+    <section class="stats-strip" aria-label="Resource statistics"><div class="stat"><strong id="statTotal">30</strong><span>Learning resources</span></div><div class="stat"><strong id="statArticles">0</strong><span>Visual articles</span></div><div class="stat"><strong id="statReferences">0</strong><span>Quick references</span></div><div class="stat"><strong id="statTeaching">0</strong><span>Teaching resources</span></div></section>
     <section class="section explore-section" id="explore"><div class="section-heading"><div><p class="eyebrow eyebrow-dark">THE RESOURCE LIBRARY</p><h2>Explore ARIVU</h2><p class="section-intro">Find a resource by topic, format or learning purpose.</p></div><div class="library-note"><span class="note-icon">✳</span><span>Curated for conceptual clarity<br>and practical learning</span></div></div>
       <div class="search-panel"><label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search topics, titles or keywords…" autocomplete="off"><kbd>Ctrl K / ⌘ K</kbd></label><div class="filter-row" id="filterRow" aria-label="Filter resources"><button class="filter-chip active" data-filter="all" aria-pressed="true">All resources</button><button class="filter-chip" data-filter="article" aria-pressed="false">Visual articles</button><button class="filter-chip" data-filter="quick-reference" aria-pressed="false">Quick references</button><button class="filter-chip" data-filter="handbook" aria-pressed="false">Handbooks</button><button class="filter-chip" data-filter="lesson-plan" aria-pressed="false">Lesson plans</button><button class="filter-chip" data-filter="quiz" aria-pressed="false">Quizzes & activities</button></div></div>
       <div class="results-heading"><p id="resultsLabel">All learning resources</p><span id="resultCount">30 resources</span></div><div class="resource-grid" id="resourceGrid" aria-live="polite"></div><noscript>
@@ -61,14 +66,14 @@
             <li><a href="articles/kanakkil-puli-tiger-and-professor.html">கணக்கில் புலி · The Tiger and the Professor</a></li>
             <li><a href="cheatsheets/GNANA_Eigenvalues_Eigenvectors_Cheatsheet.docx">Eigenvalues and Eigenvectors — Cheatsheet</a></li>
             <li><a href="cheatsheets/GNANA_MATH_Fourier_Series_Transform_Visual_Quick_Reference_V2.pdf">Fourier Series &amp; Transform — Visual Quick Reference</a></li>
-            <li><a href="cheatsheets/GNANA_MATH_Higher_Order_Differential_Equations_Unified_Quick_Reference%20(1).pdf">Higher-Order Differential Equations — Unified Quick Reference</a></li>
+            <li><a href="cheatsheets/GNANA_MATH_Higher_Order_Differential_Equations_Unified_Quick_Reference.pdf">Higher-Order Differential Equations — Unified Quick Reference</a></li>
             <li><a href="cheatsheets/GNANA_MATH_Numerical_Integration_Cheatsheet.pdf">Numerical Integration — Cheatsheet</a></li>
             <li><a href="cheatsheets/GNANA_MATH_Probability_Distributions_Visual_Quick_Reference_CHEATSHEET_09.pdf">Probability Distributions — Visual Quick Reference</a></li>
             <li><a href="cheatsheets/GNANA_MATH_Vector_Calculus_Unified_Quick_Reference.pdf">Vector Calculus — Unified Quick Reference</a></li>
             <li><a href="cheatsheets/GNANA_MATH_Z_Transform_Visual_Quick_Reference_CHEATSHEET_08.pdf">Z-Transform — Visual Quick Reference</a></li>
             <li><a href="cheatsheets/Laplace_Transformation_Cheatsheet.docx">Laplace Transformation — Cheatsheet</a></li>
             <li><a href="handbooks/Engineering_Laplace_Transforms_eBook.pdf">Engineering Laplace Transforms — eBook</a></li>
-            <li><a href="handbooks/PROBALITY%20FOR%20COMPUTER%20ENGINEERS%20eBOOK.pdf">Probability for Computer Engineers — eBook</a></li>
+            <li><a href="handbooks/Probability_for_Computer_Engineers_eBook.pdf">Probability for Computer Engineers — eBook</a></li>
             <li><a href="lesson-plans/Eigenvalues_Eigenvectors_ISTTPAPGSR_Lesson_Plan.pdf">Eigenvalues and Eigenvectors — ISTTPAPGSR Lesson Plan</a></li>
             <li><a href="lesson-plans/Initial_Value_Problems_ISTTPAPGSR_Lesson_Plan.pdf">Initial Value Problems — ISTTPAPGSR Lesson Plan</a></li>
             <li><a href="quizzes/Engineering_Math_Quiz_Offline.html">Engineering Mathematics Quiz — Offline</a></li>
@@ -103,5 +108,5 @@
     <div class="teaching-columns"><article class="teaching-panel"><span class="panel-number">A</span><div><h3>ISTTPAPGSR lesson plans</h3><p>A ten-stage teaching–learning framework connecting interaction, theory, practice, applications, group activities and reflection.</p><a href="#explore" data-jump-filter="lesson-plan">Explore lesson plans ↓</a></div></article><article class="teaching-panel"><span class="panel-number">B</span><div><h3>Quizzes & group activities</h3><p>Rapid-fire rounds, treasure hunts, concept guessing, Math Charades and collaborative mathematical challenges.</p><a href="#explore" data-jump-filter="quiz">Explore activities ↓</a></div></article><article class="teaching-panel"><span class="panel-number">C</span><div><h3>Handbooks & e-books</h3><p>Longer learning guides in probability and Laplace transforms for systematic study and reference.</p><a href="#explore" data-jump-filter="handbook">Explore handbooks ↓</a></div></article></div></section>
     <section class="about-section section" id="about"><div class="about-mark">அ</div><div class="about-copy"><p class="eyebrow eyebrow-dark">ABOUT ARIVU</p><h2>Knowledge that is open<br>and connected.</h2><p>ARIVU (அறிவு) means knowledge. It is the learning and knowledge initiative within GNANA-MATH, bringing together accessible educational resources in mathematics for engineers, teachers and independent learners.</p><p class="author-line"><strong>Dr. Vaitheeswaran Gnanaraj</strong><span>Retired Professor of Mathematics · Thiagarajar College of Engineering, Madurai</span></p><div class="about-links"><a href="https://gnana-math.github.io/gnana-math-learning-centre/" target="_blank" rel="noopener">GNANA-MATH website ↗</a><a href="https://github.com/GNANA-MATH/arivu-learning-resources" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></section>
   </main>
-  <footer class="site-footer"><div class="footer-main"><a class="footer-brand" href="#">ARIVU<span>அறிவு</span></a><p>Knowledge for learners, made open, visual and interactive.<br>A GNANA-MATH initiative</p><div class="footer-resource-links"><a href="https://github.com/GNANA-MATH/arivu-learning-resources/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite this resource ↗</a><a href="https://github.com/GNANA-MATH/arivu-learning-resources/issues/new/choose" target="_blank" rel="noopener">Report an error or suggestion ↗</a><a href="https://github.com/GNANA-MATH/arivu-learning-resources/blob/main/LICENSE" target="_blank" rel="noopener">Attribution & licensing ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> GNANA-MATH · Dr. V. Gnanaraj</span><span>OPEN · VISUAL · INTERACTIVE</span></div></footer>
+  <footer class="site-footer"><div class="footer-main"><a class="footer-brand" href="#">ARIVU<span>அறிவு</span></a><p>Knowledge for learners, made open, visual and interactive.<br>A GNANA-MATH initiative</p><div class="footer-resource-links"><a href="https://github.com/GNANA-MATH/arivu-learning-resources/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite this resource ↗</a><a href="https://github.com/GNANA-MATH/arivu-learning-resources/issues/new/choose" target="_blank" rel="noopener">Report an error or suggestion ↗</a><a href="https://github.com/GNANA-MATH/arivu-learning-resources/blob/main/LICENSE" target="_blank" rel="noopener">Attribution & licensing ↗</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> GNANA-MATH · Dr. V. Gnanaraj</span><span>OPEN · VISUAL · INTERACTIVE</span></div></footer>
 </body></html>
